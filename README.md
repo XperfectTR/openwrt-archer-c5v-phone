@@ -4,142 +4,278 @@
 
 ## Türkçe
 
-TP-Link Archer C5v (EcoNet EN751221) için OpenWrt. Cihaz NAND'a kalıcı olarak kurulur. Arka paneldeki **PHONE** portuna takılan normal bir analog ya da kablosuz (DECT) telefon, SIP hesabıyla gerçek bir telefon olarak çalışır.
+TP-Link Archer C5v için OpenWrt. Cihaza kalıcı olarak (NAND) kurulur. **PHONE** portuna takılan normal bir ev telefonu, SIP hesabıyla gerçek telefon gibi çalışır.
 
-Bu depodaki kurulum yöntemi, telefon sürücüsü ve araçların hepsi açık. Kurulum adım adım [docs/installation.md](openwrt-archer-c5v/docs/installation.md) dosyasında anlatılıyor.
+### Donanım
 
-### Neler çalışıyor
+| Parça | Ayrıntı |
+| --- | --- |
+| İşlemci | EcoNet EN751221, MIPS 34Kc 900 MHz, 2 donanım iş parçacığı |
+| RAM | 128 MB DDR |
+| Flash | 128 MB SPI-NAND (ESMT F50L1G41LB) |
+| Ethernet | MT7530 Gigabit switch, WAN + LAN portları |
+| Wi-Fi 5 GHz | MT7612EN (AC) |
+| Wi-Fi 2,4 GHz | MT7592N |
+| USB | 1 adet |
+| Telefon | Microchip Le9642 SLIC, 2 analog telefon portu (FXS) |
+| Seri port | 3,3 V UART, 115200 8N1 |
+
+### Bu projede eklenenler
 
 | Özellik | Durum |
 | --- | --- |
-| OpenWrt (Linux 6.18) NAND'a kalıcı kurulum | ✅ Seri port + USB bellek ile ([kurulum](openwrt-archer-c5v/docs/installation.md)) |
-| Sonraki güncellemeler | ✅ LuCI → Sistem → Yedekle/Yükle (sysupgrade) |
-| LAN / WAN (MT7530 switch) | ✅ |
-| 5 GHz Wi-Fi (MT7612EN) | ✅ Erişim noktası ve istemci (başka bir modeme Wi-Fi ile bağlanma) aynı anda |
-| 2,4 GHz Wi-Fi (MT7592N) | ⚠️ USB/RAM açılışında çalışıyor, NAND açılışında şu an algılanmıyor (inceleniyor) |
-| USB | ✅ |
-| **Analog telefon portu (FXS)** | ✅ Çevir sesi, tuşla arama, zil, konuşma, arayan numara + saat gösterimi |
-| SIP ayarları arayüzden | ✅ LuCI → Hizmetler → Telefon (Türkçe/İngilizce) |
-| 2. telefon portu | ⏳ Donanım hazır, yazılım şimdilik 1. portu kullanıyor |
+| NAND'a kalıcı kurulum (seri port + USB bellek) | ✅ |
+| Sonraki güncellemeler arayüzden (sysupgrade) | ✅ |
+| LAN / WAN | ✅ |
+| 5 GHz Wi-Fi, aynı anda erişim noktası + istemci | ✅ |
+| **Telefon portu:** çevir sesi, tuşla arama, zil, konuşma | ✅ |
+| **Arayan numara ve saat** telefon ekranında | ✅ Gigaset A270H ile denendi |
+| SIP ayar sayfası (LuCI → Hizmetler → Telefon), Türkçe/İngilizce | ✅ |
+| 2,4 GHz Wi-Fi | ⚠️ NAND açılışında şu an algılanmıyor, inceleniyor |
+| 2. telefon portu | ⏳ Yazılım şimdilik 1. portu kullanıyor |
+
+### Kurulum
+
+> ⚠️ Kurulum stok yazılımı siler. Bootloader, Wi-Fi kalibrasyonu ve cihaz ayar alanlarına dokunulmaz. Tüm sorumluluk size aittir.
+
+**Gerekenler**
+- 3,3 V USB-TTL seri adaptör (CH340, CP2102 vb.)
+- FAT32 biçimli USB bellek
+- Linux bilgisayar ve Ethernet kablosu
+- [Releases](../../releases) sayfasındaki dosyalar
+
+**1. Seri bağlantı**
+
+Kasayı açın. Adaptörü karttaki seri porta bağlayın: **GND–GND, TX–RX, RX–TX**. **VCC (3,3 V) bağlamayın.**
+
+![UART pinleri](openwrt-archer-c5v/docs/images/uart-pinout.jpg)
+
+Bilgisayarda:
+```sh
+sudo apt install picocom lrzsz
+picocom -b 115200 --send-cmd "sx -vv -b" /dev/ttyUSB0
+```
+
+**2. USB belleği hazırlayın**
+
+Releases'taki şu dosyaları USB belleğin içine kopyalayın:
+- `archer-c5v-usb-rootfs-v2.tar.gz`
+- `archer-c5v-usb-rootfs-v2.tar.gz.sha256`
+- `boot-openwrt-from-usb-v2.sh`
+- `c5v-install-kernel.bin`
+- `c5v-install-ubi.bin`
+- `c5v-install.sha256`
+- `nand-install.sh`
+
+USB belleği router'a takın.
+
+**3. Kurulum sistemini başlatın**
+
+Router'ı açın ve hemen bir tuşa basın. Ekranda `bldr>` yazmalı.
+```
+bldr> xmdm 80020000 454bc4
+```
+Sonra picocom'da `Ctrl-A`, ardından `Ctrl-S` tuşlarına basın ve `archer-c5v-installer-initramfs.bin` dosyasını gönderin. Gönderim yaklaşık 8 dakika sürer. Bitince:
+```
+bldr> jump 80020000
+```
+
+**4. USB'deki OpenWrt'yi açın**
+
+`~ #` istemi gelince şu satırları **tek tek** yazın:
+```
+usb-scan
+mkdir -p /mnt/usb
+mount -o ro /dev/sda1 /mnt/usb
+/bin/busybox cp /mnt/usb/boot-openwrt-from-usb-v2.sh /boot-openwrt-from-usb-v2.sh
+. /boot-openwrt-from-usb-v2.sh
+```
+Bu ekranda `exit` yazmayın, cihaz yeniden başlar.
+
+**5. NAND'a yazın**
+
+Birkaç saniye sonra OpenWrt açılır. Seri ekranda Enter'a basın ve yazın:
+```
+mkdir -p /mnt/usb && mount /dev/sda1 /mnt/usb
+sh /mnt/usb/nand-install.sh /mnt/usb
+```
+Betik dosyaları kontrol eder, yazar ve yazdığını geri okuyup doğrular. Sonunda **`INSTALL-OK`** yazmalı. Başka bir şey yazarsa yeniden başlatmayın, çıktıyı saklayın.
+
+**6. Yeniden başlatın**
+```
+reboot
+```
+Cihaz artık OpenWrt ile açılır. Bilgisayarı LAN portuna bağlayıp `http://192.168.1.1` adresine girin. Kullanıcı `root`; ilk iş **Sistem → Yönetim**'den şifre koyun. Seri kabloya artık gerek yok.
+
+### Sonraki güncellemeler
+
+**Sistem → Yedekle/Yükle** sayfasından `...-squashfs-sysupgrade.bin` dosyasını yükleyin.
 
 ### WAN ayarı
 
-WAN portu altyapıya göre VLAN ile çalışır. Türk Telekom altyapısında `eth0.35`, Superonline altyapısında `eth0.2` kullanın (LuCI → Ağ → Arayüzler → wan → Cihaz).
+WAN portu altyapıya göre VLAN kullanır: Türk Telekom altyapısında `eth0.35`, Superonline altyapısında `eth0.2` (**Ağ → Arayüzler → wan → Cihaz**).
 
-### Telefon portu
+### Telefon ayarı
 
-- Ahizeyi kaldırınca çevir sesi gelir. Numarayı tuşlayıp 4 saniye bekleyin ya da `#`'e basın.
-- Gelen aramada telefon çalar ve ekranda arayanın numarasıyla saat görünür (Bell 202 FSK, Gigaset A270H ile denendi).
-- SIP sunucusu, kullanıcı adı ve şifre **LuCI → Hizmetler → Telefon** sayfasından girilir. Herhangi bir SIP sağlayıcısıyla çalışması beklenir.
-- Telefon çipinin (Le9642) başlatma verisi cihaza özeldir ve lisans gereği bu depoda yoktur. Her kullanıcı bu dosyayı **kendi cihazının stok yazılımından** bir kez üretir. Nasıl yapılacağı [docs/phone.md](openwrt-archer-c5v/docs/phone.md) dosyasında.
+1. Telefonu **PHONE** portuna takın.
+2. **Hizmetler → Telefon** sayfasında SIP sunucusu, kullanıcı adı ve şifreyi girin, **Etkin**'i işaretleyip kaydedin.
+3. Ahizeyi kaldırın, çevir sesi gelir. Numarayı çevirip 4 saniye bekleyin ya da `#`'e basın.
 
-Teknik ayrıntılar: [docs/fxs-analysis.md](openwrt-archer-c5v/docs/fxs-analysis.md).
-
-### Kurulum (özet)
-
-> ⚠️ Kurulum stok yazılımı siler. Başlamadan önce mutlaka NAND yedeği alın ([docs/backup.md](openwrt-archer-c5v/docs/backup.md)). Tüm sorumluluk kullanıcıya aittir.
-
-1. Kasayı açıp 3,3 V USB-TTL seri adaptörü bağlayın (115200 8N1).
-2. Açılışta 1 saniye içinde bir tuşa basarak `bldr>` istemine girin.
-3. Kurulum imajını XMODEM ile RAM'e gönderip `jump 80020000` ile başlatın.
-4. USB bellekteki OpenWrt'yi RAM'de açın, `nand-install.sh` ile NAND'a yazın.
-5. Yeniden başlatın. Cihaz OpenWrt ile açılır: `192.168.1.1`, kullanıcı `root`. İlk iş şifre koyun.
-
-Ayrıntılı ve komut komut anlatım: [docs/installation.md](openwrt-archer-c5v/docs/installation.md).
+Telefon çipinin başlatma dosyası (`c5v-fxs.bin`) cihaza özeldir ve lisans gereği burada dağıtılmaz. Her kullanıcı bu dosyayı kendi cihazının stok yazılımından bir kez üretir: [docs/phone.md](openwrt-archer-c5v/docs/phone.md).
 
 ### Derleme
 
 ```sh
 ./scripts/feeds update -a && ./scripts/feeds install -a
-make menuconfig   # Target: EcoNet / EN751221 / TP-Link Archer C5v
-                  # Network → Telephony → c5v-phone, LuCI → luci-app-c5v-phone
+make menuconfig   # EcoNet / EN751221 / TP-Link Archer C5v
 make -j$(nproc)
 ```
-
-Feed sürümleri [openwrt-archer-c5v/configs/feeds.conf](openwrt-archer-c5v/configs/feeds.conf) dosyasında sabitlenmiştir.
-
-| Paket | İçerik |
-| --- | --- |
-| `kmod-c5v-fxs` | Le9642 SLIC sürücüsü: ZSI veriyolu, ahize, zil, PCM ses (DMA) |
-| `c5v-phone` | baresip telefon modülü, ayar dosyası ve servis |
-| `luci-app-c5v-phone` | LuCI "Telefon" sayfası |
+Telefon paketleri: `kmod-c5v-fxs` (sürücü), `c5v-phone` (baresip modülü ve servis), `luci-app-c5v-phone` (arayüz sayfası). Teknik ayrıntılar: [docs/fxs-analysis.md](openwrt-archer-c5v/docs/fxs-analysis.md).
 
 ### Teşekkür
 
 - Temel Archer C5v OpenWrt portu: Emre Yavuzalp
-- OpenWrt projesi, EcoNet platform geliştiricileri (Caleb James DeLisle ve diğerleri)
+- OpenWrt projesi ve EcoNet platform geliştiricileri
 - [baresip](https://github.com/baresip/baresip)
 
-Lisans: kaynak dosyalar kendi lisanslarını korur (OpenWrt: GPL-2.0). Yazılım "olduğu gibi" sunulur, hiçbir garanti verilmez.
+Kaynak dosyalar kendi lisanslarını korur (OpenWrt: GPL-2.0). Yazılım "olduğu gibi" sunulur, garanti verilmez.
 
 ---
 
 ## English
 
-OpenWrt for the TP-Link Archer C5v (EcoNet EN751221), installed permanently to NAND. A regular analog or DECT phone plugged into the **PHONE** port works as a real phone over a SIP account.
+OpenWrt for the TP-Link Archer C5v, installed permanently to NAND. A regular home phone plugged into the **PHONE** port works as a real phone over a SIP account.
 
-The install method, the phone driver and all tools are open. Step-by-step instructions are in [docs/installation.md](openwrt-archer-c5v/docs/installation.md).
+### Hardware
 
-### What works
+| Part | Details |
+| --- | --- |
+| CPU | EcoNet EN751221, MIPS 34Kc 900 MHz, 2 hardware threads |
+| RAM | 128 MB DDR |
+| Flash | 128 MB SPI-NAND (ESMT F50L1G41LB) |
+| Ethernet | MT7530 Gigabit switch, WAN + LAN ports |
+| Wi-Fi 5 GHz | MT7612EN (AC) |
+| Wi-Fi 2.4 GHz | MT7592N |
+| USB | 1 port |
+| Phone | Microchip Le9642 SLIC, 2 analog phone ports (FXS) |
+| Serial | 3.3 V UART, 115200 8N1 |
+
+### What this project adds
 
 | Feature | Status |
 | --- | --- |
-| OpenWrt (Linux 6.18) installed to NAND | ✅ Via serial console and a USB stick ([install guide](openwrt-archer-c5v/docs/installation.md)) |
-| Later upgrades | ✅ LuCI → System → Backup/Flash (sysupgrade) |
-| LAN / WAN (MT7530 switch) | ✅ |
-| 5 GHz Wi-Fi (MT7612EN) | ✅ Access point and client mode at the same time |
-| 2.4 GHz Wi-Fi (MT7592N) | ⚠️ Works when booted from USB/RAM, not detected when booted from NAND yet (under investigation) |
-| USB | ✅ |
-| **Analog phone port (FXS)** | ✅ Dial tone, DTMF dialing, ringing, two-way audio, caller ID with date and time |
-| SIP settings in the web UI | ✅ LuCI → Services → Phone (English/Turkish) |
-| Second phone port | ⏳ Hardware is ready, software uses port 1 for now |
+| Permanent NAND install (serial + USB stick) | ✅ |
+| Later upgrades from the web UI (sysupgrade) | ✅ |
+| LAN / WAN | ✅ |
+| 5 GHz Wi-Fi, access point and client at the same time | ✅ |
+| **Phone port:** dial tone, DTMF dialing, ringing, two-way audio | ✅ |
+| **Caller ID with time** on the phone's display | ✅ Tested with a Gigaset A270H |
+| SIP settings page (LuCI → Services → Phone), English/Turkish | ✅ |
+| 2.4 GHz Wi-Fi | ⚠️ Not detected when booted from NAND yet, under investigation |
+| Second phone port | ⏳ Software uses port 1 for now |
+
+### Installation
+
+> ⚠️ This erases the stock firmware. The bootloader, Wi-Fi calibration and device config areas are kept. You do this at your own risk.
+
+**You need**
+- A 3.3 V USB-TTL serial adapter (CH340, CP2102, …)
+- A FAT32 USB stick
+- A Linux PC and an Ethernet cable
+- The files from the [Releases](../../releases) page
+
+**1. Serial connection**
+
+Open the case. Connect the adapter to the serial header: **GND–GND, TX–RX, RX–TX**. **Do not connect VCC (3.3 V).**
+
+![UART pinout](openwrt-archer-c5v/docs/images/uart-pinout.jpg)
+
+On the PC:
+```sh
+sudo apt install picocom lrzsz
+picocom -b 115200 --send-cmd "sx -vv -b" /dev/ttyUSB0
+```
+
+**2. Prepare the USB stick**
+
+Copy these files from Releases to the USB stick:
+- `archer-c5v-usb-rootfs-v2.tar.gz`
+- `archer-c5v-usb-rootfs-v2.tar.gz.sha256`
+- `boot-openwrt-from-usb-v2.sh`
+- `c5v-install-kernel.bin`
+- `c5v-install-ubi.bin`
+- `c5v-install.sha256`
+- `nand-install.sh`
+
+Plug the stick into the router.
+
+**3. Start the installer**
+
+Power on the router and press a key right away. You should see `bldr>`.
+```
+bldr> xmdm 80020000 454bc4
+```
+In picocom press `Ctrl-A`, then `Ctrl-S`, and send `archer-c5v-installer-initramfs.bin`. This takes about 8 minutes. Then:
+```
+bldr> jump 80020000
+```
+
+**4. Start OpenWrt from USB**
+
+At the `~ #` prompt, type these lines **one at a time**:
+```
+usb-scan
+mkdir -p /mnt/usb
+mount -o ro /dev/sda1 /mnt/usb
+/bin/busybox cp /mnt/usb/boot-openwrt-from-usb-v2.sh /boot-openwrt-from-usb-v2.sh
+. /boot-openwrt-from-usb-v2.sh
+```
+Do not type `exit` here, or the device reboots.
+
+**5. Write to NAND**
+
+OpenWrt starts after a few seconds. Press Enter on the serial console and run:
+```
+mkdir -p /mnt/usb && mount /dev/sda1 /mnt/usb
+sh /mnt/usb/nand-install.sh /mnt/usb
+```
+The script checks the files, writes them, then reads them back and verifies them. It must end with **`INSTALL-OK`**. If it prints anything else, do not reboot, and save the output.
+
+**6. Reboot**
+```
+reboot
+```
+The device now boots OpenWrt. Connect the PC to a LAN port and open `http://192.168.1.1`. The user is `root`; set a password first under **System → Administration**. You no longer need the serial cable.
+
+### Later upgrades
+
+Upload the `...-squashfs-sysupgrade.bin` file under **System → Backup / Flash Firmware**.
 
 ### WAN
 
-The WAN port uses a VLAN that depends on the provider: `eth0.35` for Türk Telekom based lines, `eth0.2` for Superonline (LuCI → Network → Interfaces → wan → Device).
+The WAN port uses a provider-specific VLAN: `eth0.35` for Türk Telekom based lines, `eth0.2` for Superonline (**Network → Interfaces → wan → Device**).
 
-### Phone port
+### Phone setup
 
-- Lift the handset for dial tone. Dial the number, then wait 4 seconds or press `#`.
-- Incoming calls ring the phone and show the caller's number and the time (Bell 202 FSK, tested with a Gigaset A270H).
-- Enter the SIP server, username and password under **LuCI → Services → Phone**. It is expected to work with any SIP provider.
-- The phone chip (Le9642) needs device-specific init data that cannot be distributed here. Each user generates it once from **their own device's stock firmware**. See [docs/phone.md](openwrt-archer-c5v/docs/phone.md).
+1. Plug the phone into the **PHONE** port.
+2. Under **Services → Phone**, enter the SIP server, username and password, tick **Enabled** and save.
+3. Lift the handset for dial tone. Dial the number, then wait 4 seconds or press `#`.
 
-Technical details: [docs/fxs-analysis.md](openwrt-archer-c5v/docs/fxs-analysis.md).
-
-### Installation (summary)
-
-> ⚠️ Installing erases the stock firmware. Back up the NAND first ([docs/backup.md](openwrt-archer-c5v/docs/backup.md)). You do this at your own risk.
-
-1. Open the case and connect a 3.3 V USB-TTL serial adapter (115200 8N1).
-2. Press a key within 1 second at power-on to get the `bldr>` prompt.
-3. Send the installer image to RAM over XMODEM and start it with `jump 80020000`.
-4. Start OpenWrt from the USB stick in RAM, then write it to NAND with `nand-install.sh`.
-5. Reboot. The device boots OpenWrt at `192.168.1.1`, user `root`. Set a password first.
-
-Full step-by-step guide: [docs/installation.md](openwrt-archer-c5v/docs/installation.md).
+The phone chip's init file (`c5v-fxs.bin`) is device-specific and cannot be distributed here. Each user generates it once from their own device's stock firmware: [docs/phone.md](openwrt-archer-c5v/docs/phone.md).
 
 ### Building
 
 ```sh
 ./scripts/feeds update -a && ./scripts/feeds install -a
-make menuconfig   # Target: EcoNet / EN751221 / TP-Link Archer C5v
-                  # Network → Telephony → c5v-phone, LuCI → luci-app-c5v-phone
+make menuconfig   # EcoNet / EN751221 / TP-Link Archer C5v
 make -j$(nproc)
 ```
-
-Feed revisions are pinned in [openwrt-archer-c5v/configs/feeds.conf](openwrt-archer-c5v/configs/feeds.conf).
-
-| Package | Contents |
-| --- | --- |
-| `kmod-c5v-fxs` | Le9642 SLIC driver: ZSI bus, hook, ringing, PCM audio (DMA) |
-| `c5v-phone` | baresip phone module, config and service |
-| `luci-app-c5v-phone` | LuCI "Phone" page |
+Phone packages: `kmod-c5v-fxs` (driver), `c5v-phone` (baresip module and service), `luci-app-c5v-phone` (web page). Technical details: [docs/fxs-analysis.md](openwrt-archer-c5v/docs/fxs-analysis.md).
 
 ### Credits
 
 - Original Archer C5v OpenWrt port: Emre Yavuzalp
-- The OpenWrt project and the EcoNet platform developers (Caleb James DeLisle and others)
+- The OpenWrt project and the EcoNet platform developers
 - [baresip](https://github.com/baresip/baresip)
 
-License: source files keep their own licenses (OpenWrt: GPL-2.0). Provided as is, without any warranty.
+Source files keep their own licenses (OpenWrt: GPL-2.0). Provided as is, without any warranty.
