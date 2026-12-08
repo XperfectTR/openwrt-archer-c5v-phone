@@ -1,0 +1,3 @@
+0 rootfs reserved PEBs 103
+1 rootfs_data reserved PEBs 9
+110 physical eraseblocks, 131072 bytes each

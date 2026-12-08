@@ -1,0 +1,567 @@
+
+root@Archer-C5v:~# reboot
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# [  722.285110] mt7603e 0000:01:00.0 phy0-ap0: left allmulticast mode
+[  722.291559] mt7603e 0000:01:00.0 phy0-ap0: left promiscuous mode
+[  722.298355] br-lan: port 2(phy0-ap0) entered disabled state
+
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# [  722.567928] mt76x2e 0001:01:00.0 phy1-ap0: left allmulticast mode
+[  722.574320] mt76x2e 0001:01:00.0 phy1-ap0: left promiscuous mode
+
+[  722.580776] br-lan: port 3(phy1-ap0) entered disabled state
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# [  723.327199] br-lan: port 1(eth0.1) entered disabled state
+
+root@Archer-C5v:~# [  723.338761] eth0.1: left allmulticast mode
+[  723.342974] econet_eth 1fb50000.ethernet eth0: left allmulticast mode
+[  723.349661] eth0.1: left promiscuous mode
+[  723.353776] econet_eth 1fb50000.ethernet eth0: left promiscuous mode
+[  723.360548] br-lan: port 1(eth0.1) entered disabled state
+
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# 
+root@Archer-C5v:~# [  731.030870] reboot: Restarting system
+BGA IC
+Xtal:1
+DDR3 init.
+DRAMC init done. 
+Calculate size.
+DRAM size=128MB
+Set new TRFC.
+ddr-1066
+
+7512DRAMC V1.1.2 (0)
+Set SPI Flash Clock to 25 Mhz
+
+
+EN751221 at Wed Apr 19 01:17:46 UTC 2023 version 1.1 free bootbase
+
+Memory size 128MB
+
+Set SPI Flash Clock to 25 Mhz
+spi_nand_probe: mfr_id=0xc8, dev_id=0x1
+Dected SPI NAND Flash : _SPI_NAND_DEVICE_ID_F50L1G41LB, Flash Size=0x8000000
+bmt pool size: 81 
+BMT & BBT Init Success 
+tclinux partition size = 0x7f00000, real size = 0x67167d07
+tclinux partition size < its real size
+
+Press any key in 1 secs to enter boot command mode.
+
+bldr> 
+bldr> 
+bldr> 
+bldr> 
+bldr> 
+bldr> 
+bldr> 
+bldr> 
+bldr> 
+bldr> xmdm 80020000 454bc4
+C
+bldr> memrl 80020000
+80020000: 808025 
+bldr> memrl 80474bc0
+80474BC0: 697A6500 
+bldr> 
+bldr> jump 80020000
+Jump to 80020000
+zimage at:     800233C0 80472A00
+Uncompressing Linux at load address 81000000
+Copy device tree to address  81E147E0
+Now, booting the kernel...
+[    0.000000] Linux version 6.18.34 (mehmet@it-bilgisayar) (mips-openwrt-linux-musl-gcc (OpenWrt GCC 14.3.0 r0-c56b188) 14.3.0, GNU ld (GNU Binutils) 2.44) #0 SMP Wed Oct 21 10:42:41 UTC 2026
+[    0.000000] ISPRAM0: PA=1c000000,Size=00010000,enabled
+[    0.000000] printk: legacy bootconsole [early0] enabled
+[    0.000000] CPU0 revision is: 00019558 (MIPS 34Kc)
+[    0.000000] MIPS: machine is TP-Link Archer C5v
+[    0.000000] Initrd not found or empty - disabling initrd
+[    0.000000] OF: reserved mem: 0x07fc0000..0x07ffffff (256 KiB) map non-reusable ramoops@7fc0000
+[    0.000000] Detected 1 available secondary CPU(s)
+[    0.000000] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+[    0.000000] Primary data cache 32kB, 4-way, VIPT, cache aliases, linesize 32 bytes
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000000000000-0x0000000007ffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x0000000007ffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x0000000007ffffff]
+[    0.000000] percpu: Embedded 12 pages/cpu s18384 r8192 d22576 u49152
+[    0.000000] Kernel command line: 
+[    0.000000] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[    0.000000] Dentry cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 8192 (order: 3, 32768 bytes, linear)
+[    0.000000] Writing ErrCtl register=000417bc
+[    0.000000] Readback ErrCtl register=000417bc
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 32768
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 256
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: timer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 9556302233 ns
+[    0.000003] sched_clock: 32 bits at 200MHz, resolution 5ns, wraps every 10737418237ns
+[    0.008518] timer: using 200.000 MHz high precision timer (percpu mode)
+[    0.016029] Calibrating delay loop... 597.60 BogoMIPS (lpj=2988032)
+[    0.082676] pid_max: default: 32768 minimum: 301
+[    0.097929] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.105922] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.131372] rcu: Hierarchical SRCU implementation.
+[    0.136622] rcu: 	Max phase no-delay instances is 1000.
+[    0.143664] smp: Bringing up secondary CPUs ...
+[    0.149969] ISPRAM0: PA=1c000000,Size=00010000,enabled
+[    0.150019] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+[    0.150030] Primary data cache 32kB, 4-way, VIPT, cache aliases, linesize 32 bytes
+[    0.150222] CPU1 revision is: 00019558 (MIPS 34Kc)
+[    0.208962] smp: Brought up 1 node, 2 CPUs
+[    0.240562] Memory: 112836K/131072K available (8251K kernel code, 640K rwdata, 1624K rodata, 4964K init, 223K bss, 17360K reserved, 0K cma-reserved)
+[    0.260300] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.271451] posixtimers hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.279468] futex hash table entries: 512 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.297935] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.306954] pstore: Using crash dump compression: deflate
+[    0.312826] printk: legacy console [ramoops0] enabled
+[    0.319042] pstore: Registered ramoops as persistent store backend
+[    0.325773] ramoops: using 0x40000@0x7fc0000, ecc: 0
+[    0.333711] /pcie@1fb81000: Fixed dependency cycle(s) with /pcie@1fb81000/interrupt-controller
+[    0.343825] /pcie@1fb83000: Fixed dependency cycle(s) with /pcie@1fb83000/interrupt-controller
+[    0.366138] clocksource: Switched to clocksource timer
+[    0.381868] NET: Registered PF_INET protocol family
+[    0.387486] IP idents hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.396351] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.405505] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.414039] TCP established hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.422448] TCP bind hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.430318] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.437818] MPTCP token hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.446079] UDP hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.453399] UDP-Lite hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.462274] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.468559] PCI: CLS 0 bytes, default 32
+[    0.478605] workingset: timestamp_bits=14 max_order=15 bucket_order=1
+[    0.490608] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.497146] jffs2: version 2.2 (NAND) (SUMMARY) (ZLIB) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[    0.523373] mtk-pcie 1fb81000.pcie: host bridge /pcie@1fb81000 ranges:
+[    0.530654] mtk-pcie 1fb81000.pcie:       IO 0x001f600000..0x001f607fff -> 0x0000000000
+[    0.539455] mtk-pcie 1fb81000.pcie:      MEM 0x0020000000..0x0027ffffff -> 0x0020000000
+[    1.038726] mtk-pcie 1fb81000.pcie: PCI host bridge to bus 0000:00
+[    1.045518] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    1.051552] pci_bus 0000:00: root bus resource [io  0x0000-0x7fff]
+[    1.058364] pci_bus 0000:00: root bus resource [mem 0x20000000-0x27ffffff]
+[    1.066136] pci 0000:00:00.0: [14c3:0810] type 01 class 0x060400 PCIe Root Port
+[    1.074368] pci 0000:00:00.0: PCI bridge to [bus 00]
+[    1.079835] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    1.089287] pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    1.098902] pci 0000:01:00.0: [14c3:7603] type 00 class 0x028000 PCIe Endpoint
+[    1.107260] pci 0000:01:00.0: BAR 0 [mem 0x00000000-0x000fffff]
+[    1.114407] pci 0000:01:00.0: PME# supported from D0 D3hot D3cold
+[    1.121797] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    1.127594] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+[    1.134860] pci 0000:00:00.0: bridge window [mem 0x20000000-0x200fffff]: assigned
+[    1.143081] pci 0000:01:00.0: BAR 0 [mem 0x20000000-0x200fffff]: assigned
+[    1.150528] pci 0000:00:00.0: PCI bridge to [bus 01]
+[    1.155946] pci 0000:00:00.0:   bridge window [mem 0x20000000-0x200fffff]
+[    1.163477] pci_bus 0000:00: resource 4 [io  0x0000-0x7fff]
+[    1.169558] pci_bus 0000:00: resource 5 [mem 0x20000000-0x27ffffff]
+[    1.176463] pci_bus 0000:01: resource 1 [mem 0x20000000-0x200fffff]
+[    1.184281] mtk-pcie 1fb81000.pcie: port0 link retrained
+[    1.190530] mtk-pcie 1fb83000.pcie: host bridge /pcie@1fb83000 ranges:
+[    1.197802] mtk-pcie 1fb83000.pcie:       IO 0x001f608000..0x001f60ffff -> 0x0000000000
+[    1.206584] mtk-pcie 1fb83000.pcie:      MEM 0x0028000000..0x002fffffff -> 0x0028000000
+[    1.329172] mtk-pcie 1fb83000.pcie: PCI host bridge to bus 0001:00
+[    1.335971] pci_bus 0001:00: root bus resource [bus 00-ff]
+[    1.342016] pci_bus 0001:00: root bus resource [io  0x8000-0xffff] (bus address [0x0000-0x7fff])
+[    1.351652] pci_bus 0001:00: root bus resource [mem 0x28000000-0x2fffffff]
+[    1.359488] pci 0001:00:01.0: [14c3:0811] type 01 class 0x060400 PCIe Root Port
+[    1.367777] pci 0001:00:01.0: PCI bridge to [bus 00]
+[    1.373229] pci 0001:00:01.0:   bridge window [mem 0x00000000-0x000fffff]
+[    1.382659] pci 0001:00:01.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    1.392282] pci 0001:01:00.0: [14c3:7662] type 00 class 0x028000 PCIe Endpoint
+[    1.400656] pci 0001:01:00.0: BAR 0 [mem 0x00000000-0x000fffff 64bit]
+[    1.407773] pci 0001:01:00.0: ROM [mem 0x00000000-0x0000ffff pref]
+[    1.415199] pci 0001:01:00.0: PME# supported from D0 D3hot D3cold
+[    1.422633] pci 0001:00:01.0: PCI bridge to [bus 01-ff]
+[    1.428442] pci_bus 0001:01: busn_res: [bus 01-ff] end is updated to 01
+[    1.435697] pci 0001:00:01.0: bridge window [mem 0x00100000-0x001fffff] to [bus 01] add_size 100000 add_align 100000
+[    1.447263] pci 0001:00:01.0: bridge window [mem 0x28000000-0x281fffff]: assigned
+[    1.455417] pci 0001:01:00.0: BAR 0 [mem 0x28000000-0x280fffff 64bit]: assigned
+[    1.463572] pci 0001:01:00.0: ROM [mem 0x28100000-0x2810ffff pref]: assigned
+[    1.471275] pci 0001:00:01.0: PCI bridge to [bus 01]
+[    1.476756] pci 0001:00:01.0:   bridge window [mem 0x28000000-0x281fffff]
+[    1.484208] pci_bus 0001:00: resource 4 [io  0x8000-0xffff]
+[    1.490279] pci_bus 0001:00: resource 5 [mem 0x28000000-0x2fffffff]
+[    1.497177] pci_bus 0001:01: resource 1 [mem 0x28000000-0x281fffff]
+[    1.505077] mtk-pcie 1fb83000.pcie: port1 link retrained
+[    1.512242] Serial: 8250/16550 driver, 2 ports, IRQ sharing disabled
+[    1.521520] printk: legacy console [ttyS0] disabled
+[    1.527691] 1fbf0000.serial: ttyS0 at MMIO 0x1fbf0000 (irq = 10, base_baud = 115200) is a 16550
+[    1.537337] printk: legacy console [ttyS0] enabled
+[    1.537337] printk: legacy console [ttyS0] enabled
+[    1.547340] printk: legacy bootconsole [early0] disabled
+[    1.547340] printk: legacy bootconsole [early0] disabled
+[    1.563072] spi-nand spi0.0: ESMT SPI NAND was found.
+[    1.568293] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[    1.579594] 8 fixed-partitions partitions found on MTD device spi0.0
+[    1.586016] Creating 8 MTD partitions on "spi0.0":
+[    1.590909] 0x000000000000-0x000008000000 : "nand-backup"
+[    1.703236] 0x000000000000-0x000000020000 : "boot"
+[    1.709192] 0x000000020000-0x000000420000 : "kernel"
+[    1.715833] 0x000000420000-0x000006420000 : "ubi"
+[    1.722365] 0x000006420000-0x000006440000 : "romfile"
+[    1.729344] 0x000006440000-0x000006460000 : "config"
+[    1.735545] 0x000006460000-0x000006480000 : "radio"
+[    1.741702] 0x000006480000-0x000007340000 : "reserve_area"
+[    1.758271] NET: Registered PF_INET6 protocol family
+[    1.767108] Segment Routing with IPv6
+[    1.770924] In-situ OAM (IOAM) with IPv6
+[    1.775024] NET: Registered PF_PACKET protocol family
+[    1.780292] 8021q: 802.1Q VLAN Support v1.8
+[    1.822807] UBI error: no valid UBI magic found inside mtd3
+[    1.828750] clk: Disabling unused clocks
+[    1.846806] Freeing unused kernel image (initmem) memory: 4964K
+[    1.852790] This architecture does not have kernel memory protection.
+[    1.859319] Run /init as init process
+[    1.936231] econet_eth: loading out-of-tree module taints kernel.
+[    2.026867] econet_eth 1fb50000.ethernet: port 1 (LAN) registered with xx:xx:xx:xx:xx:xx
+[    2.039297] econet_eth 1fb50000.ethernet: PPE regs start: ppe_glo=0000020d ppe_flow=0003f7c0 ppe_tb=00004fbc ppe_cpu=00000500 cache=00000000
+[    2.052146] econet_eth 1fb50000.ethernet: PPE regs start: fe020=00000000 fe040=deadbeef fe044=deadbeef fe048=deadbeef fe04c=deadbeef fe080=deadbeef fe084=deadbeef
+[    2.066872] econet_eth 1fb50000.ethernet: PPE regs start: fe500=03f00000 fe504=00000000 fe508=b6280982 fe50c=00ffcc68 fe510=81000000 fe600=00000000
+[    2.080290] econet_eth 1fb50000.ethernet: PPE enabled: 16384 FOE entries @ 0x03000000, GLO_CFG=0x20d TB_CFG=0x4fbc
+[    2.090880] econet_eth 1fb50000.ethernet eth0: PPE GDM fwd_cfg: old=03f00000 new=03f04004 mymac=4 bcast=0 mcast=0 default=4
+[    2.216534] econet_eth 1fb50000.ethernet: re-synced MT7530 TRGMII path
+[    2.238574] econet_eth 1fb50000.ethernet: configured external MT7530 VLAN split: lan vid 1 ports 0xf, wan untagged vid 2, wan tagged vid 35 port 4, cpu port 6 tagged
+[    2.447592] usbcore: registered new interface driver usbfs
+[    2.453316] usbcore: registered new interface driver hub
+[    2.458905] usbcore: registered new device driver usb
+[    2.494269] xhci-mtk 1fb90000.usb: xHCI Host Controller
+[    2.499676] xhci-mtk 1fb90000.usb: new USB bus registered, assigned bus number 1
+[    2.511500] xhci-mtk 1fb90000.usb: hcc params 0x01401198 hci version 0x96 quirks 0x0000000000280810
+[    2.520716] xhci-mtk 1fb90000.usb: irq 17, io mem 0x1fb90000
+[    2.526751] xhci-mtk 1fb90000.usb: xHCI Host Controller
+[    2.532030] xhci-mtk 1fb90000.usb: new USB bus registered, assigned bus number 2
+[    2.539512] xhci-mtk 1fb90000.usb: Host supports USB 3.0 SuperSpeed
+[    2.547197] hub 1-0:1.0: USB hub found
+[    2.551159] hub 1-0:1.0: 2 ports detected
+[    2.557781] hub 2-0:1.0: USB hub found
+[    2.561749] hub 2-0:1.0: 1 port detected
+[    2.598736] SCSI subsystem initialized
+[    2.634224] usbcore: registered new interface driver usb-storage
+[    2.653978] usbcore: registered new interface driver uas
+Use usb-scan to discover USB block devices. No drives are mounted automatically.
+Archer C5v read-only NAND diagnostics
+Use cat /proc/mtd and ip link to inspect the device
+
+
+BusyBox v1.38.0 (2025-08-06 12:09:44 UTC) built-in shell (ash)
+
+/bin/sh: can't access tty; job control turned off
+~ # [    3.036151] usb 1-2: new high-speed USB device number 2 using xhci-mtk
+[    3.356593] usb-storage 1-2:1.0: USB Mass Storage device detected
+[    3.364028] scsi host0: usb-storage 1-2:1.0
+[    4.379927] scsi 0:0:0:0: Direct-Access     VendorCo ProductCode      2.00 PQ: 0 ANSI: 4
+[    4.396696] sd 0:0:0:0: [sda] 15728640 512-byte logical blocks: (8.05 GB/7.50 GiB)
+[    4.404821] sd 0:0:0:0: [sda] Write Protect is off
+[    4.410074] econet_eth 1fb50000.ethernet: re-synced MT7530 TRGMII path
+[    4.417053] sd 0:0:0:0: [sda] No Caching mode page found
+[    4.422418] sd 0:0:0:0: [sda] Assuming drive cache: write through
+[    4.445316] econet_eth 1fb50000.ethernet: configured external MT7530 VLAN split: lan vid 1 ports 0xf, wan untagged vid 2, wan tagged vid 35 port 4, cpu port 6 tagged
+[    4.460233] econet_eth 1fb50000.ethernet: re-applied external MT7530 TRGMII/VLAN split attempt 1/5
+[    5.016639]  sda: sda1
+[    5.019445] sd 0:0:0:0: [sda] Attached SCSI removable disk
+echo $$; echo ARV2-$?
+1
+ARV2-0
+~ # usb-scan; echo ARV2-$?
+/dev/sda
+/dev/sda1
+ARV2-0
+~ # mkdir -p /mnt/usb; echo ARV2-$?
+ARV2-0
+~ # mount -o ro /dev/sda1 /mnt/usb; echo ARV2-$?
+ARV2-0
+~ # ls -l /mnt/usb/archer-c5v-usb-rootfs-v2.tar.gz /mnt/usb/boot-openwrt-from-us
+b-v2.sh; echo ARV2-$?
+-rwxr-xr-x    1 0        0         17201719 Dec  8  2026 [1;32m/mnt/usb/archer-c5v-usb-rootfs-v2.tar.gz[m
+-rwxr-xr-x    1 0        0             1156 Dec  8  2026 [1;32m/mnt/usb/boot-openwrt-from-usb-v2.sh[m
+ARV2-0
+~ # /bin/busybox cp /mnt/usb/boot-openwrt-from-usb-v2.sh /boot-openwrt-from-usb-
+v2.sh; echo ARV2-$?
+ARV2-0
+~ # . /boot-openwrt-from-usb-v2.sh
+archer-c5v-usb-rootfs-v2.tar.gz: OK
+[   14.723216] econet_eth 1fb50000.ethernet: re-synced MT7530 TRGMII path
+[   14.740288] econet_eth 1fb50000.ethernet: configured external MT7530 VLAN split: lan vid 1 ports 0xf, wan untagged vid 2, wan tagged vid 35 port 4, cpu port 6 tagged
+[   14.755283] econet_eth 1fb50000.ethernet: re-applied external MT7530 TRGMII/VLAN split attempt 2/5
+Starting OpenWrt from USB-loaded RAM root
+[   20.354496] init: Console is alive
+[   20.413577] kmodloader: loading kernel modules from /etc/modules-boot.d/*
+[   20.476909] kmodloader: done loading kernel modules from /etc/modules-boot.d/*
+[   20.491575] init: - preinit -
+[   22.386176] random: crng init done
+Press the [f] key and hit [enter] to enter failsafe mode
+Press the [1], [2], [3] or [4] key and hit [enter] to select the debug level
+- generating board file -
+[   27.238236] procd: - early -
+[   27.833889] procd: - ubus -
+[   27.897467] procd: - init -
+Please press Enter to activate this console.
+[   28.771352] kmodloader: loading kernel modules from /etc/modules.d/*
+[   29.755302] tun: Universal TUN/TAP device driver, 1.6
+[   29.810889] i2c_dev: i2c /dev entries driver
+[   29.830434] GACT probability on
+[   29.848663] Mirror/redirect action on
+[   29.891602] u32 classifier
+[   29.894372]     input device check on
+[   29.898237]     Actions configured
+[   29.958036] ntfs3: Enabled Linux POSIX ACLs support
+[   29.974233] fuse: init (API version 7.45)
+[   29.993769] Loading modules backported from Linux version v6.18.26-0-g1fe060681
+[   30.001232] Backport generated by backports.git 6ecbb44
+[   30.041425] usbcore: registered new device driver r8152-cfgselector
+[   30.048073] usbcore: registered new interface driver r8152
+[   30.064144] usbcore: registered new interface driver ums-alauda
+[   30.073844] usbcore: registered new interface driver ums-cypress
+[   30.083689] usbcore: registered new interface driver ums-datafab
+[   30.093372] usbcore: registered new interface driver ums-freecom
+[   30.103389] usbcore: registered new interface driver ums-isd200
+[   30.113195] usbcore: registered new interface driver ums-jumpshot
+[   30.122922] usbcore: registered new interface driver ums-karma
+[   30.133215] usbcore: registered new interface driver ums-sddr09
+[   30.143058] usbcore: registered new interface driver ums-sddr55
+[   30.153199] usbcore: registered new interface driver ums-usbat
+[   30.155483] urngd: v1.0.2 started.
+[   30.211495] xt_time: kernel timezone is -0000
+[   30.220565] usbcore: registered new interface driver cdc_ether
+[   30.232317] usbcore: registered new interface driver cdc_ncm
+[   30.364930] pci 0000:00:00.0: enabling device (0000 -> 0002)
+[   30.370948] mt7603e 0000:01:00.0: enabling device (0000 -> 0002)
+[   30.378099] mt7603e 0000:01:00.0: ASIC revision: 76030010
+[   30.417743] mt7603e 0000:01:00.0: Firmware Version: ap_pcie
+[   30.423386] mt7603e 0000:01:00.0: Build Time: 20160107100755
+[   30.476199] mt7603e 0000:01:00.0: firmware init done
+[   30.651952] mt7603e 0000:01:00.0: registering led 'mt76-phy0'
+[   30.783131] pci 0001:00:01.0: enabling device (0000 -> 0002)
+[   30.789075] mt76x2e 0001:01:00.0: enabling device (0000 -> 0002)
+[   30.816594] mt76x2e 0001:01:00.0: ASIC revision: 76120044
+[   31.515098] mt76x2e 0001:01:00.0: ROM patch build: 20141115060606a
+[   31.537005] mt76x2e 0001:01:00.0: Firmware Version: 0.0.00
+[   31.542607] mt76x2e 0001:01:00.0: Build: 1
+[   31.546861] mt76x2e 0001:01:00.0: Build Time: 201607111443____
+[   31.578570] mt76x2e 0001:01:00.0: Firmware running!
+[   31.583801] mt76x2e 0001:01:00.0: registering led 'mt76-phy1'
+[   31.838426] PPP generic driver version 2.4.2
+[   31.848232] NET: Registered PF_PPPOX protocol family
+[   31.858317] usbcore: registered new interface driver rndis_host
+[   31.871830] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[   31.879890] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[   31.901026] kmodloader: done loading kernel modules from /etc/modules.d/*
+[   45.336253] econet_eth 1fb50000.ethernet: MT7530 RX traffic seen, stopping delayed TRGMII/VLAN reapply
+
+
+
+BusyBox v1.38.0 (2025-08-06 12:09:44 UTC) built-in shell (ash)
+
+  _______                     ________        __
+ |       |.-----.-----.-----.|  |  |  |.----.|  |_
+ |   -   ||  _  |  -__|     ||  |  |  ||   _||   _|
+ |_______||   __|_____|__|__||________||__|  |____|
+          |__| W I R E L E S S   F R E E D O M
+ -----------------------------------------------------
+ OpenWrt SNAPSHOT, r0-c56b188
+ -----------------------------------------------------
+
+ === WARNING! =====================================
+ There is no root password defined on this device!
+ Use the "passwd" command to set up a new password
+ in order to prevent unauthorized SSH logins.
+ --------------------------------------------------
+
+root@Archer-C5v:~# [   51.151407] br-lan: port 1(eth0.1) entered blocking state
+[   51.157176] br-lan: port 1(eth0.1) entered disabled state
+[   51.162783] eth0.1: entered allmulticast mode
+[   51.167344] econet_eth 1fb50000.ethernet eth0: entered allmulticast mode
+[   51.174674] eth0.1: entered promiscuous mode
+[   51.179176] econet_eth 1fb50000.ethernet eth0: entered promiscuous mode
+[   51.196531] br-lan: port 1(eth0.1) entered blocking state
+[   51.202087] br-lan: port 1(eth0.1) entered forwarding state
+free
+              total        used        free      shared  buff/cache   available
+Mem:         118676       54016       19240       43484       45420       14064
+Swap:             0           0           0
+root@Archer-C5v:~# [   54.253945] br-lan: port 2(phy0-ap0) entered blocking state
+[   54.259886] br-lan: port 2(phy0-ap0) entered disabled state
+[   54.265609] mt7603e 0000:01:00.0 phy0-ap0: entered allmulticast mode
+[   54.272599] mt7603e 0000:01:00.0 phy0-ap0: entered promiscuous mode
+[   54.626888] br-lan: port 2(phy0-ap0) entered blocking state
+[   54.632636] br-lan: port 2(phy0-ap0) entered forwarding state
+cat /proc/meminfo | head -5
+MemTotal:         118676 kB
+MemFree:           17532 kB
+MemAvailable:      12456 kB
+Buffers:               0 kB
+Cached:            43512 kB
+root@Archer-C5v:~# [   57.461143] br-lan: port 3(phy1-ap0) entered blocking state
+[   57.466981] br-lan: port 3(phy1-ap0) entered disabled state
+[   57.472708] mt76x2e 0001:01:00.0 phy1-ap0: entered allmulticast mode
+[   57.479911] mt76x2e 0001:01:00.0 phy1-ap0: entered promiscuous mode
+[   58.379192] br-lan: port 3(phy1-ap0) entered blocking state
+[   58.384882] br-lan: port 3(phy1-ap0) entered forwarding state
+uptime
+ 15:20:46 up 1 min,  load average: 1.86, 0.48, 0.16
+root@Archer-C5v:~# [   61.827914] ksmbd: running
+ps w | wc -l
+90
+root@Archer-C5v:~# 

@@ -1,0 +1,389 @@
+[  158.077784] mt7603e 0000:01:00.0 phy0-ap0: left allmulticast mode
+[  158.084046] mt7603e 0000:01:00.0 phy0-ap0: left promiscuous mode
+[  158.090587] br-lan: port 2(phy0-ap0) entered disabled state
+[  158.396544] mt76x2e 0001:01:00.0 phy1-ap0: left allmulticast mode
+[  158.402877] mt76x2e 0001:01:00.0 phy1-ap0: left promiscuous mode
+[  158.409317] br-lan: port 3(phy1-ap0) entered disabled state
+[  159.006190] br-lan: port 1(eth0.1) entered disabled state
+[  159.019069] eth0.1: left allmulticast mode
+[  159.023278] econet_eth 1fb50000.ethernet eth0: left allmulticast mode
+[  159.029920] eth0.1: left promiscuous mode
+[  159.034019] econet_eth 1fb50000.ethernet eth0: left promiscuous mode
+[  159.040798] br-lan: port 1(eth0.1) entered disabled state
+[  165.760327] reboot: Restarting system
+BGA IC
+Xtal:1
+DDR3 init.
+DRAMC init done. 
+Calculate size.
+DRAM size=128MB
+Set new TRFC.
+ddr-1066
+
+7512DRAMC V1.1.2 (0)
+Set SPI Flash Clock to 25 Mhz
+
+
+EN751221 at Wed Apr 19 01:17:46 UTC 2023 version 1.1 free bootbase
+
+Memory size 128MB
+
+Set SPI Flash Clock to 25 Mhz
+spi_nand_probe: mfr_id=0xc8, dev_id=0x1
+Dected SPI NAND Flash : _SPI_NAND_DEVICE_ID_F50L1G41LB, Flash Size=0x8000000
+bmt pool size: 81 
+BMT & BBT Init Success 
+tclinux partition size = 0x7f00000, real size = 0x81c740e5
+tclinux partition size < its real size
+
+Press any key in 1 secs to enter boot command mode.
+............
+
+
+Invalid Power GPIO, just return and don't turn on Power LED 
+
+>>>> CTC: boot_flag_addr: 6560000; flag: 0
+
+==> boot flag = 0
+g_kernel_tag_start = 20000
+the tag fsLen is 0xffffffff, fsAddr is 0xffffffff, kernelLen is 0x328d44, kernelAddr is 0x200
+
+==> startAddr = 0x80020000
+Decompress to 80020000 free_mem_ptr=80600000 free_mem_ptr_end=80780000
+75xx: 0x0
+Uncompressing [LZMA] ...  done.
+==> jumpAddr = 0x80020000
+zimage at:     800233C0 8033F0EC
+Uncompressing Linux at load address 81000000
+Copy device tree to address  81A7A7E0
+Now, booting the kernel...
+[    0.000000] Linux version 6.18.34 (mehmet@it-bilgisayar) (mips-openwrt-linux-musl-gcc (OpenWrt GCC 14.3.0 r0-c56b188) 14.3.0, GNU ld (GNU Binutils) 2.44) #0 SMP Wed Oct 21 10:42:41 2026
+[    0.000000] ISPRAM0: PA=1c000000,Size=00010000,enabled
+[    0.000000] printk: legacy bootconsole [early0] enabled
+[    0.000000] CPU0 revision is: 00019558 (MIPS 34Kc)
+[    0.000000] MIPS: machine is TP-Link Archer C5v
+[    0.000000] Initrd not found or empty - disabling initrd
+[    0.000000] OF: reserved mem: 0x07fc0000..0x07ffffff (256 KiB) map non-reusable ramoops@7fc0000
+[    0.000000] Detected 1 available secondary CPU(s)
+[    0.000000] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+[    0.000000] Primary data cache 32kB, 4-way, VIPT, cache aliases, linesize 32 bytes
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000000000000-0x0000000007ffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x0000000007ffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x0000000007ffffff]
+[    0.000000] percpu: Embedded 12 pages/cpu s18384 r8192 d22576 u49152
+[    0.000000] Kernel command line: ubi.mtd=ubi
+[    0.000000] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[    0.000000] Dentry cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 8192 (order: 3, 32768 bytes, linear)
+[    0.000000] Writing ErrCtl register=000417bc
+[    0.000000] Readback ErrCtl register=000417bc
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 32768
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 256
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: timer: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 9556302233 ns
+[    0.000003] sched_clock: 32 bits at 200MHz, resolution 5ns, wraps every 10737418237ns
+[    0.008518] timer: using 200.000 MHz high precision timer (percpu mode)
+[    0.016028] Calibrating delay loop... 597.60 BogoMIPS (lpj=2988032)
+[    0.082676] pid_max: default: 32768 minimum: 301
+[    0.097930] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.105920] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.131382] rcu: Hierarchical SRCU implementation.
+[    0.136640] rcu: 	Max phase no-delay instances is 1000.
+[    0.143697] smp: Bringing up secondary CPUs ...
+[    0.150013] ISPRAM0: PA=1c000000,Size=00010000,enabled
+[    0.150062] Primary instruction cache 64kB, VIPT, 4-way, linesize 32 bytes.
+[    0.150073] Primary data cache 32kB, 4-way, VIPT, cache aliases, linesize 32 bytes
+[    0.150269] CPU1 revision is: 00019558 (MIPS 34Kc)
+[    0.208995] smp: Brought up 1 node, 2 CPUs
+[    0.240594] Memory: 116548K/131072K available (8251K kernel code, 640K rwdata, 1624K rodata, 1252K init, 223K bss, 13648K reserved, 0K cma-reserved)
+[    0.260378] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.271529] posixtimers hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.279544] futex hash table entries: 512 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.297988] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.307107] pstore: Using crash dump compression: deflate
+[    0.312982] printk: legacy console [ramoops0] enabled
+[    0.319145] pstore: Registered ramoops as persistent store backend
+[    0.325866] ramoops: using 0x40000@0x7fc0000, ecc: 0
+[    0.333791] /pcie@1fb81000: Fixed dependency cycle(s) with /pcie@1fb81000/interrupt-controller
+[    0.343913] /pcie@1fb83000: Fixed dependency cycle(s) with /pcie@1fb83000/interrupt-controller
+[    0.366292] clocksource: Switched to clocksource timer
+[    0.382033] NET: Registered PF_INET protocol family
+[    0.387678] IP idents hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.396530] tcp_listen_portaddr_hash hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.405688] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.414223] TCP established hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.422633] TCP bind hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.430500] TCP: Hash tables configured (established 1024 bind 1024)
+[    0.437999] MPTCP token hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.446338] UDP hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.453595] UDP-Lite hash table entries: 256 (order: 2, 14336 bytes, linear)
+[    0.462443] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.468733] PCI: CLS 0 bytes, default 32
+[    0.476431] workingset: timestamp_bits=14 max_order=15 bucket_order=1
+[    0.486856] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.493218] jffs2: version 2.2 (NAND) (SUMMARY) (ZLIB) (LZMA) (RTIME) (CMODE_PRIORITY) (c) 2001-2006 Red Hat, Inc.
+[    0.516084] mtk-pcie 1fb81000.pcie: host bridge /pcie@1fb81000 ranges:
+[    0.523411] mtk-pcie 1fb81000.pcie:       IO 0x001f600000..0x001f607fff -> 0x0000000000
+[    0.532216] mtk-pcie 1fb81000.pcie:      MEM 0x0020000000..0x0027ffffff -> 0x0020000000
+[    1.038858] mtk-pcie 1fb81000.pcie: PCI host bridge to bus 0000:00
+[    1.045658] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    1.051689] pci_bus 0000:00: root bus resource [io  0x0000-0x7fff]
+[    1.058442] pci_bus 0000:00: root bus resource [mem 0x20000000-0x27ffffff]
+[    1.066189] pci 0000:00:00.0: [14c3:0810] type 01 class 0x060400 PCIe Root Port
+[    1.074436] pci 0000:00:00.0: PCI bridge to [bus 00]
+[    1.079904] pci 0000:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    1.089415] pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    1.119375] pci 0000:00:00.0: PCI bridge to [bus 01-ff]
+[    1.125113] pci_bus 0000:01: busn_res: [bus 01-ff] end is updated to 01
+[    1.132420] pci 0000:00:00.0: disabling bridge window [mem 0x00000000-0x000fffff] to [bus 01] (unused)
+[    1.142626] pci 0000:00:00.0: PCI bridge to [bus 01]
+[    1.148162] pci_bus 0000:00: resource 4 [io  0x0000-0x7fff]
+[    1.154210] pci_bus 0000:00: resource 5 [mem 0x20000000-0x27ffffff]
+[    1.161119] pci_bus 0000:01: resource 1 [mem 0x00000000-0x000fffff disabled]
+[    1.326336] mtk-pcie 1fb81000.pcie: port0 link retrained
+[    1.332739] mtk-pcie 1fb83000.pcie: host bridge /pcie@1fb83000 ranges:
+[    1.340005] mtk-pcie 1fb83000.pcie:       IO 0x001f608000..0x001f60ffff -> 0x0000000000
+[    1.348792] mtk-pcie 1fb83000.pcie:      MEM 0x0028000000..0x002fffffff -> 0x0028000000
+[    1.469302] mtk-pcie 1fb83000.pcie: PCI host bridge to bus 0001:00
+[    1.476102] pci_bus 0001:00: root bus resource [bus 00-ff]
+[    1.482145] pci_bus 0001:00: root bus resource [io  0x8000-0xffff] (bus address [0x0000-0x7fff])
+[    1.491780] pci_bus 0001:00: root bus resource [mem 0x28000000-0x2fffffff]
+[    1.499614] pci 0001:00:01.0: [14c3:0811] type 01 class 0x060400 PCIe Root Port
+[    1.507872] pci 0001:00:01.0: PCI bridge to [bus 00]
+[    1.513314] pci 0001:00:01.0:   bridge window [mem 0x00000000-0x000fffff]
+[    1.522796] pci 0001:00:01.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+[    1.532487] pci 0001:01:00.0: [14c3:7662] type 00 class 0x028000 PCIe Endpoint
+[    1.540861] pci 0001:01:00.0: BAR 0 [mem 0x00000000-0x000fffff 64bit]
+[    1.547974] pci 0001:01:00.0: ROM [mem 0x00000000-0x0000ffff pref]
+[    1.555396] pci 0001:01:00.0: PME# supported from D0 D3hot D3cold
+[    1.562717] pci 0001:00:01.0: PCI bridge to [bus 01-ff]
+[    1.568521] pci_bus 0001:01: busn_res: [bus 01-ff] end is updated to 01
+[    1.575775] pci 0001:00:01.0: bridge window [mem 0x00100000-0x001fffff] to [bus 01] add_size 100000 add_align 100000
+[    1.587344] pci 0001:00:01.0: bridge window [mem 0x28000000-0x281fffff]: assigned
+[    1.595496] pci 0001:01:00.0: BAR 0 [mem 0x28000000-0x280fffff 64bit]: assigned
+[    1.603651] pci 0001:01:00.0: ROM [mem 0x28100000-0x2810ffff pref]: assigned
+[    1.611363] pci 0001:00:01.0: PCI bridge to [bus 01]
+[    1.616836] pci 0001:00:01.0:   bridge window [mem 0x28000000-0x281fffff]
+[    1.624286] pci_bus 0001:00: resource 4 [io  0x8000-0xffff]
+[    1.630357] pci_bus 0001:00: resource 5 [mem 0x28000000-0x2fffffff]
+[    1.637252] pci_bus 0001:01: resource 1 [mem 0x28000000-0x281fffff]
+[    1.645154] mtk-pcie 1fb83000.pcie: port1 link retrained
+[    1.652338] Serial: 8250/16550 driver, 2 ports, IRQ sharing disabled
+[    1.661455] printk: legacy console [ttyS0] disabled
+[    1.667770] 1fbf0000.serial: ttyS0 at MMIO 0x1fbf0000 (irq = 10, base_baud = 115200) is a 16550
+[    1.677427] printk: legacy console [ttyS0] enabled
+[    1.677427] printk: legacy console [ttyS0] enabled
+[    1.687427] printk: legacy bootconsole [early0] disabled
+[    1.687427] printk: legacy bootconsole [early0] disabled
+[    1.702980] spi-nand spi0.0: ESMT SPI NAND was found.
+[    1.708197] spi-nand spi0.0: 128 MiB, block size: 128 KiB, page size: 2048, OOB size: 64
+[    1.717461] en75_bmt: found BMT in block 1023
+[    1.789845] en75_bmt: found BBT in block 943
+[    1.794183] en75_bmt: BBT & BMT found
+[    1.797909] en75_bmt: blocks: total: 1024, user: 943, factory_bad: 0, worn: 0 reserve: 81
+[    1.806103] en75_bmt: 117 MiB usable space
+[    1.809278] 7 fixed-partitions partitions found on MTD device spi0.0
+[    1.819955] Creating 7 MTD partitions on "spi0.0":
+[    1.824775] 0x000000000000-0x000000020000 : "boot"
+[    1.831543] 0x000000020000-0x000000420000 : "kernel"
+[    1.841090] 0x000000420000-0x000006420000 : "ubi"
+[    1.926581] 0x000006420000-0x000006440000 : "romfile"
+[    1.933528] 0x000006440000-0x000006460000 : "config"
+[    1.939996] 0x000006460000-0x000006480000 : "radio"
+[    1.946397] 0x000006480000-0x000007340000 : "reserve_area"
+[    1.974076] NET: Registered PF_INET6 protocol family
+[    1.983027] Segment Routing with IPv6
+[    1.986997] In-situ OAM (IOAM) with IPv6
+[    1.991084] NET: Registered PF_PACKET protocol family
+[    1.996418] 8021q: 802.1Q VLAN Support v1.8
+[    2.038305] ubi0: attaching mtd2
+[    2.218671] UBI: EOF marker found, PEBs from 105 will be erased
+[    2.225429] ubi0: scanning is finished
+[    2.324172] ubi0: volume 1 ("rootfs_data") re-sized from 9 to 649 LEBs
+[    2.331752] ubi0: attached mtd2 (name "ubi", size 96 MiB)
+[    2.337309] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    2.344210] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    2.351034] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    2.358062] ubi0: good PEBs: 768, bad PEBs: 0, corrupted PEBs: 0
+[    2.364088] ubi0: user volume: 2, internal volumes: 1, max. volumes count: 128
+[    2.371342] ubi0: max/mean erase counter: 1/0, WL threshold: 4096, image sequence number: 1792579361
+[    2.380561] ubi0: available PEBs: 0, total reserved PEBs: 768, PEBs reserved for bad PEB handling: 12
+[    2.389904] ubi0: background thread "ubi_bgt0d" started, PID 286
+[    2.392183] block ubiblock0_0: created from ubi0:0(rootfs)
+[    2.401604] ubiblock: device ubiblock0_0 (rootfs) set to be root filesystem
+[    2.408979] clk: Disabling unused clocks
+[    2.413577] check access for rdinit=/init failed: -2, ignoring
+[    2.461723] VFS: Mounted root (squashfs filesystem) readonly on device 254:0.
+[    2.473207] Freeing unused kernel image (initmem) memory: 1252K
+[    2.479298] This architecture does not have kernel memory protection.
+[    2.485800] Run /sbin/init as init process
+[    3.870656] init: Console is alive
+[    6.868473] kmodloader: loading kernel modules from /etc/modules-boot.d/*
+[    6.976530] usbcore: registered new interface driver usbfs
+[    6.982263] usbcore: registered new interface driver hub
+[    6.987853] usbcore: registered new device driver usb
+[    7.044343] gpio_button_hotplug: loading out-of-tree module taints kernel.
+[    7.068850] SCSI subsystem initialized
+[    7.103880] xhci-mtk 1fb90000.usb: xHCI Host Controller
+[    7.109290] xhci-mtk 1fb90000.usb: new USB bus registered, assigned bus number 1
+[    7.121215] xhci-mtk 1fb90000.usb: hcc params 0x01401198 hci version 0x96 quirks 0x0000000000280810
+[    7.130474] xhci-mtk 1fb90000.usb: irq 17, io mem 0x1fb90000
+[    7.136680] xhci-mtk 1fb90000.usb: xHCI Host Controller
+[    7.141977] xhci-mtk 1fb90000.usb: new USB bus registered, assigned bus number 2
+[    7.149517] xhci-mtk 1fb90000.usb: Host supports USB 3.0 SuperSpeed
+[    7.157205] hub 1-0:1.0: USB hub found
+[    7.161187] hub 1-0:1.0: 2 ports detected
+[    7.167735] hub 2-0:1.0: USB hub found
+[    7.171694] hub 2-0:1.0: 1 port detected
+[    7.199348] usbcore: registered new interface driver usb-storage
+[    7.208649] usbcore: registered new interface driver uas
+[    7.215102] kmodloader: done loading kernel modules from /etc/modules-boot.d/*
+[    7.234866] init: - preinit -
+[    7.716351] usb 1-2: new high-speed USB device number 2 using xhci-mtk
+[    8.036816] usb-storage 1-2:1.0: USB Mass Storage device detected
+[    8.052380] scsi host0: usb-storage 1-2:1.0
+[    9.136501] scsi 0:0:0:0: Direct-Access     VendorCo ProductCode      2.00 PQ: 0 ANSI: 4
+[    9.226424] sd 0:0:0:0: [sda] 15728640 512-byte logical blocks: (8.05 GB/7.50 GiB)
+[    9.256416] sd 0:0:0:0: [sda] Write Protect is off
+[    9.286406] sd 0:0:0:0: [sda] No Caching mode page found
+[    9.291795] sd 0:0:0:0: [sda] Assuming drive cache: write through
+[    9.626332] random: crng init done
+[    9.856819]  sda: sda1
+[    9.859716] sd 0:0:0:0: [sda] Attached SCSI removable disk
+Press the [f] key and hit [enter] to enter failsafe mode
+Press the [1], [2], [3] or [4] key and hit [enter] to select the debug level
+[   14.303041] mount_root: loading kmods from internal overlay
+[   14.363223] kmodloader: loading kernel modules from //etc/modules-boot.d/*
+[   14.383048] kmodloader: done loading kernel modules from //etc/modules-boot.d/*
+[   16.438863] block: attempting to load /tmp/overlay/upper/etc/config/fstab
+[   16.450392] block: unable to load configuration (fstab: Entry not found)
+[   16.457680] block: attempting to load /tmp/overlay/etc/config/fstab
+[   16.464391] block: unable to load configuration (fstab: Entry not found)
+[   16.471649] block: attempting to load /etc/config/fstab
+[   16.481311] block: unable to load configuration (fstab: Entry not found)
+[   16.488496] block: no usable configuration
+[   16.519508] UBIFS (ubi0:1): default file-system created
+[   16.526559] UBIFS (ubi0:1): Mounting in unauthenticated mode
+[   16.532612] UBIFS (ubi0:1): background thread "ubifs_bgt0_1" started, PID 491
+[   16.696204] UBIFS (ubi0:1): UBIFS: mounted UBI device 0, volume 1, name "rootfs_data"
+[   16.704154] UBIFS (ubi0:1): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[   16.714144] UBIFS (ubi0:1): FS size: 81010688 bytes (77 MiB, 638 LEBs), max 649 LEBs, journal size 4063232 bytes (3 MiB, 32 LEBs)
+[   16.725845] UBIFS (ubi0:1): reserved for root: 3826334 bytes (3736 KiB)
+[   16.732492] UBIFS (ubi0:1): media format: w5/r0 (latest is w5/r0), UUID ADB81A98-FC57-424A-BA6A-064A966839B2, small LPT model
+[   16.745988] block: attempting to load /tmp/ubifs_cfg/upper/etc/config/fstab
+[   16.753508] block: unable to load configuration (fstab: Entry not found)
+[   16.760699] block: attempting to load /tmp/ubifs_cfg/etc/config/fstab
+[   16.767717] block: unable to load configuration (fstab: Entry not found)
+[   16.774778] block: attempting to load /etc/config/fstab
+[   16.780585] block: unable to load configuration (fstab: Entry not found)
+[   16.787698] block: no usable configuration
+[   16.798614] UBIFS (ubi0:1): un-mount UBI device 0
+[   16.803440] UBIFS (ubi0:1): background thread "ubifs_bgt0_1" stops
+[   16.818124] UBIFS (ubi0:1): Mounting in unauthenticated mode
+[   16.824152] UBIFS (ubi0:1): background thread "ubifs_bgt0_1" started, PID 494
+[   16.987523] UBIFS (ubi0:1): UBIFS: mounted UBI device 0, volume 1, name "rootfs_data"
+[   16.995412] UBIFS (ubi0:1): LEB size: 126976 bytes (124 KiB), min./max. I/O unit sizes: 2048 bytes/2048 bytes
+[   17.005379] UBIFS (ubi0:1): FS size: 81010688 bytes (77 MiB, 638 LEBs), max 649 LEBs, journal size 4063232 bytes (3 MiB, 32 LEBs)
+[   17.017092] UBIFS (ubi0:1): reserved for root: 3826334 bytes (3736 KiB)
+[   17.023723] UBIFS (ubi0:1): media format: w5/r0 (latest is w5/r0), UUID ADB81A98-FC57-424A-BA6A-064A966839B2, small LPT model
+[   18.868865] block: attempting to load /tmp/overlay/upper/etc/config/fstab
+[   18.876082] block: unable to load configuration (fstab: Entry not found)
+[   18.883392] block: attempting to load /tmp/overlay/etc/config/fstab
+[   18.890354] block: unable to load configuration (fstab: Entry not found)
+[   18.897609] block: attempting to load /etc/config/fstab
+[   18.903249] block: unable to load configuration (fstab: Entry not found)
+[   18.910414] block: no usable configuration
+[   18.919492] block: attempting to load /tmp/ubifs_cfg/upper/etc/config/fstab
+[   18.927059] block: unable to load configuration (fstab: Entry not found)
+[   18.934104] block: attempting to load /tmp/ubifs_cfg/etc/config/fstab
+[   18.941129] block: unable to load configuration (fstab: Entry not found)
+[   18.948311] block: attempting to load /etc/config/fstab
+[   18.953956] block: unable to load configuration (fstab: Entry not found)
+[   18.961072] block: no usable configuration
+[   18.968181] mount_root: overlay filesystem has not been fully initialized yet
+[   18.976562] mount_root: switching to ubifs overlay
+[   19.005440] urandom-seed: Seed file not found (/etc/urandom.seed)
+- generating board file -
+[   19.707498] procd: - early -
+[   20.347086] procd: - ubus -
+[   20.591467] procd: - init -
+Please press Enter to activate this console.
+[   22.852635] kmodloader: loading kernel modules from /etc/modules.d/*
+[   23.896932] urngd: v1.0.2 started.
+[   24.016750] tun: Universal TUN/TAP device driver, 1.6
+[   24.076621] i2c_dev: i2c /dev entries driver
+[   24.086761] GACT probability on
+[   24.093310] Mirror/redirect action on
+[   24.136819] u32 classifier
+[   24.139590]     input device check on
+[   24.143266]     Actions configured
+[   24.206970] ntfs3: Enabled Linux POSIX ACLs support
+[   24.237055] fuse: init (API version 7.45)
+[   24.351134] econet_eth 1fb50000.ethernet: port 1 (LAN) registered with xx:xx:xx:xx:xx:xx
+[   24.363417] econet_eth 1fb50000.ethernet: PPE regs start: ppe_glo=0000020d ppe_flow=0003f7c0 ppe_tb=00004fbc ppe_cpu=00000500 cache=00000000
+[   24.376266] econet_eth 1fb50000.ethernet: PPE regs start: fe020=00000000 fe040=deadbeef fe044=deadbeef fe048=deadbeef fe04c=deadbeef fe080=deadbeef fe084=deadbeef
+[   24.390962] econet_eth 1fb50000.ethernet: PPE regs start: fe500=03f00000 fe504=00000000 fe508=b6280982 fe50c=00ffcc68 fe510=81000000 fe600=00000000
+[   24.404340] econet_eth 1fb50000.ethernet: PPE enabled: 16384 FOE entries @ 0x03800000, GLO_CFG=0x20d TB_CFG=0x4fbc
+[   24.414862] econet_eth 1fb50000.ethernet eth0: PPE GDM fwd_cfg: old=03f00000 new=03f04004 mymac=4 bcast=0 mcast=0 default=4
+[   24.741135] econet_eth 1fb50000.ethernet: re-synced MT7530 TRGMII path
+[   24.759082] econet_eth 1fb50000.ethernet: configured external MT7530 VLAN split: lan vid 1 ports 0xf, wan untagged vid 2, wan tagged vid 35 port 4, cpu port 6 tagged
+[   24.864920] Loading modules backported from Linux version v6.18.26-0-g1fe060681
+[   24.872451] Backport generated by backports.git 6ecbb44
+[   24.993113] usbcore: registered new device driver r8152-cfgselector
+[   24.999673] usbcore: registered new interface driver r8152
+[   25.024706] usbcore: registered new interface driver ums-alauda
+[   25.048569] usbcore: registered new interface driver ums-cypress
+[   25.058295] usbcore: registered new interface driver ums-datafab
+[   25.067768] usbcore: registered new interface driver ums-freecom
+[   25.088786] usbcore: registered new interface driver ums-isd200
+[   25.098588] usbcore: registered new interface driver ums-jumpshot
+[   25.118568] usbcore: registered new interface driver ums-karma
+[   25.128350] usbcore: registered new interface driver ums-sddr09
+[   25.146944] usbcore: registered new interface driver ums-sddr55
+[   25.168995] usbcore: registered new interface driver ums-usbat
+[   25.254658] xt_time: kernel timezone is -0000
+[   25.270321] usbcore: registered new interface driver cdc_ether
+[   25.291034] usbcore: registered new interface driver cdc_ncm
+[   25.789839] pci 0001:00:01.0: enabling device (0000 -> 0002)
+[   25.795728] mt76x2e 0001:01:00.0: enabling device (0000 -> 0002)
+[   25.816615] mt76x2e 0001:01:00.0: ASIC revision: 76120044
+[   26.469654] mt76x2e 0001:01:00.0: ROM patch build: 20141115060606a
+[   26.478752] mt76x2e 0001:01:00.0: Firmware Version: 0.0.00
+[   26.484301] mt76x2e 0001:01:00.0: Build: 1
+[   26.488451] mt76x2e 0001:01:00.0: Build Time: 201607111443____
+[   26.516283] mt76x2e 0001:01:00.0: Firmware running!
+[   26.521349] mt76x2e 0001:01:00.0: registering led 'mt76-phy0'
+[   26.746387] PPP generic driver version 2.4.2
+[   26.758447] NET: Registered PF_PPPOX protocol family
+[   26.775382] usbcore: registered new interface driver rndis_host
+[   26.776779] econet_eth 1fb50000.ethernet: MT7530 RX traffic seen, stopping delayed TRGMII/VLAN reapply
+[   26.788200] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[   26.798649] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[   26.820564] kmodloader: done loading kernel modules from /etc/modules.d/*
+[   51.517114] br-lan: port 1(eth0.1) entered blocking state
+[   51.522687] br-lan: port 1(eth0.1) entered disabled state
+[   51.528374] eth0.1: entered allmulticast mode
+[   51.532862] econet_eth 1fb50000.ethernet eth0: entered allmulticast mode
+[   51.540294] eth0.1: entered promiscuous mode
+[   51.544723] econet_eth 1fb50000.ethernet eth0: entered promiscuous mode
+[   51.572286] br-lan: port 1(eth0.1) entered blocking state
+[   51.577884] br-lan: port 1(eth0.1) entered forwarding state
+[   55.312823] br-lan: port 2(phy0-ap0) entered blocking state
+[   55.318668] br-lan: port 2(phy0-ap0) entered disabled state
+[   55.324424] mt76x2e 0001:01:00.0 phy0-ap0: entered allmulticast mode
+[   55.331946] mt76x2e 0001:01:00.0 phy0-ap0: entered promiscuous mode
+[   55.338902] br-lan: port 2(phy0-ap0) entered blocking state
+[   55.344607] br-lan: port 2(phy0-ap0) entered forwarding state
+[   55.486416] br-lan: port 2(phy0-ap0) entered disabled state
+[   56.573788] br-lan: port 2(phy0-ap0) entered blocking state
+[   56.579543] br-lan: port 2(phy0-ap0) entered forwarding state
+[   62.668266] ksmbd: running

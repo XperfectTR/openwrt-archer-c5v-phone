@@ -1,0 +1,8 @@
+
+bldr> xmdm 80020000 454be4
+C
+bldr> memrl 80020000
+80020000: 808025 
+bldr> memrl 80474be0
+80474BE0: 697A6500 
+bldr> 

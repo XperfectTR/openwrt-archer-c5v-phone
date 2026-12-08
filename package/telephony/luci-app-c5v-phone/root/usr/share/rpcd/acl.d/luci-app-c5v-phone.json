@@ -1,0 +1,17 @@
+{
+	"luci-app-c5v-phone": {
+		"description": "Grant access to the analog phone (SIP) settings",
+		"read": {
+			"file": {
+				"/sys/devices/platform/c5v-fxs/status": [ "read" ],
+				"/sys/devices/platform/c5v-fxs/line0_hook": [ "read" ],
+				"/sbin/logread": [ "exec" ]
+			},
+			"ubus": { "service": [ "list" ] },
+			"uci": [ "c5v-phone" ]
+		},
+		"write": {
+			"uci": [ "c5v-phone" ]
+		}
+	}
+}

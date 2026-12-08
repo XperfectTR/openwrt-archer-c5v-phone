@@ -1,0 +1,39 @@
+name: Archer C5v firmware
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: project
+      - uses: actions/checkout@v4
+        with:
+          repository: EmreYavuzalp/openwrt-tplink-archer-c5v
+          ref: c56b1886085c76f684a551abcfd14e900cda8099
+          path: source
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang flex bison gawk gettext git libncurses-dev libssl-dev python3 python3-setuptools python3-pyelftools rsync swig unzip zlib1g-dev file wget zstd device-tree-compiler
+      - name: Build firmware and recovery
+        run: |
+          mkdir -p source/openwrt-archer-c5v results
+          cp -a project/configs project/scripts source/openwrt-archer-c5v/
+          cd source
+          JOBS=4 openwrt-archer-c5v/scripts/build.sh
+          JOBS=4 openwrt-archer-c5v/scripts/build-recovery.sh ../results
+          cp bin/targets/econet/en751221/openwrt-econet-en751221-tplink_archer-c5v* ../results/
+          cp bin/targets/econet/en751221/{config,feeds,version}.buildinfo ../results/
+          cd ../results
+          sha256sum -- * > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archer-c5v
+          path: results/

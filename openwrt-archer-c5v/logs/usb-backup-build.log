@@ -1,0 +1,33 @@
+make: Entering directory '/home/user/openwrt-tplink-archer-c5v/build_dir/target-mips_24kc_musl/linux-econet_en751221/linux-6.18.34'
+  CALL    scripts/checksyscalls.sh
+  GEN     usr/initramfs_data.cpio
+  COPY    usr/initramfs_inc_data
+  AS      usr/initramfs_data.o
+  AR      usr/built-in.a
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  GEN     modules.builtin.modinfo
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  GEN     modules.builtin
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  OBJCOPY arch/mips/boot/compressed/vmlinux.bin
+  XZKERN  arch/mips/boot/compressed/vmlinux.bin.z
+  OBJCOPY arch/mips/boot/compressed/piggy.o
+  LD      vmlinuz
+  STRIP   vmlinuz
+  OBJCOPY arch/mips/boot/vmlinuz.bin
+make: Leaving directory '/home/user/openwrt-tplink-archer-c5v/build_dir/target-mips_24kc_musl/linux-econet_en751221/linux-6.18.34'

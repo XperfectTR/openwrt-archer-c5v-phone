@@ -1,0 +1,182 @@
+
+~ # usb-scan; printf '\nARBACKUP-%s\n' "$?"
+/dev/sda
+/dev/sda1
+
+ARBACKUP-0
+~ # cat /proc/mtd; printf '\nARBACKUP-%s\n' "$?"
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "nand-backup"
+mtd1: 00020000 00020000 "boot"
+mtd2: 00400000 00020000 "kernel"
+mtd3: 06000000 00020000 "stock-slots"
+mtd4: 00020000 00020000 "romfile"
+mtd5: 00020000 00020000 "config"
+mtd6: 00020000 00020000 "radio"
+mtd7: 00ec0000 00020000 "reserve_area"
+
+ARBACKUP-0
+~ # test -c /dev/mtd0ro && test -b /dev/sda1; printf '\nARBACKUP-%s\n' "$?"
+
+ARBACKUP-0
+~ # mkdir -p /mnt/usb && mount /dev/sda1 /mnt/usb; printf '\nARBACKUP-%s\n' "$?"
+
+ARBACKUP-0
+~ # df -h /mnt/usb; printf '\nARBACKUP-%s\n' "$?"
+Filesystem                Size      Used Available Use% Mounted on
+/dev/sda1                 7.5G      1.1G      6.3G  15% /mnt/usb
+
+ARBACKUP-0
+~ # test ! -e /mnt/usb/archer-c5v-stock-nand-oob.bin && test ! -e /mnt/usb/arche
+r-c5v-stock-nand-oob.bin.sha256 && test ! -e /mnt/usb/archer-c5v-stock-nand-oob.
+bin.partial; printf '\nARBACKUP-%s\n' "$?"
+
+ARBACKUP-0
+~ # (set -C; nanddump --noecc --oob --bb=dumpbad /dev/mtd0ro > /mnt/usb/archer-c
+5v-stock-nand-oob.bin.partial); printf '\nARBACKUP-%s\n' "$?"
+nanddump: error!: mtd_get_dev_info failed
+
+ARBACKUP-255
+~ # 
+~ # usb-scan; printf '\nARBACKUP-%s\n' "$?"
+/dev/sda
+/dev/sda1
+
+ARBACKUP-0
+~ # cat /proc/mtd; printf '\nARBACKUP-%s\n' "$?"
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "nand-backup"
+mtd1: 00020000 00020000 "boot"
+mtd2: 00400000 00020000 "kernel"
+mtd3: 06000000 00020000 "stock-slots"
+mtd4: 00020000 00020000 "romfile"
+mtd5: 00020000 00020000 "config"
+mtd6: 00020000 00020000 "radio"
+mtd7: 00ec0000 00020000 "reserve_area"
+
+ARBACKUP-0
+~ # cat /sys/class/mtd/mtd0/flags; printf '\nARBACKUP-%s\n' "$?"
+0x0
+
+ARBACKUP-0
+~ # test -c /dev/mtd0ro && test -b /dev/sda1; printf '\nARBACKUP-%s\n' "$?"
+
+ARBACKUP-0
+~ # test -c /dev/mtd0 || mknod /dev/mtd0 c 90 0; printf '\nARBACKUP-%s\n' "$?"
+
+ARBACKUP-0
+~ # cat /proc/mounts; printf '\nARBACKUP-%s\n' "$?"
+rootfs / rootfs rw,size=56856k,nr_inodes=14214 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,relatime 0 0
+/dev/sda1 /mnt/usb vfat rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro 0 0
+
+ARBACKUP-0
+~ # df -h /mnt/usb; printf '\nARBACKUP-%s\n' "$?"
+Filesystem                Size      Used Available Use% Mounted on
+/dev/sda1                 7.5G      1.1G      6.3G  15% /mnt/usb
+
+ARBACKUP-0
+~ # test ! -e /mnt/usb/archer-c5v-stock-nand-oob.bin && test ! -e /mnt/usb/arche
+r-c5v-stock-nand-oob.bin.sha256 && test ! -e /mnt/usb/archer-c5v-stock-nand-oob.
+bin.raw.partial; printf '\nARBACKUP-%s\n' "$?"
+
+ARBACKUP-0
+~ # (set -C; nanddump --noecc --oob --bb=dumpbad /dev/mtd0 > /mnt/usb/archer-c5v
+-stock-nand-oob.bin.raw.partial); printf '\nARBACKUP-%s\n' "$?"
+Block size 131072, page size 2048, OOB size 64
+Dumping data starting at 0x00000000 and ending at 0x08000000...
+[   69.415898] random: crng init done
+[  105.685916] econet_eth 1fb50000.ethernet: re-synced MT7530 TRGMII path
+[  105.707640] econet_eth 1fb50000.ethernet: configured external MT7530 VLAN split: lan vid 1 ports 0xf, wan untagged vid 2, wan tagged vid 35 port 4, cpu port 6 tagged
+[  105.722655] econet_eth 1fb50000.ethernet: re-applied external MT7530 TRGMII/VLAN split attempt 4/5
+
+ARBACKUP-0
+~ # test "$(wc -c < /mnt/usb/archer-c5v-stock-nand-oob.bin.raw.partial)" -eq 138
+412032 && echo 138412032; printf '\nARBACKUP-%s\n' "$?"
+m[  133.415878] ttyS ttyS0: 1 input overrun(s)
+nt
+138412032
+
+ARBACKUP-0
+~ # mnt
+~ # usb-scan; printf '\nARBACKUP-%s\n' "$?"
+/dev/sda
+/dev/sda1
+
+ARBACKUP-0
+~ # cat /proc/mtd; printf '\nARBACKUP-%s\n' "$?"
+dev:    size   erasesize  name
+mtd0: 08000000 00020000 "nand-backup"
+mtd1: 00020000 00020000 "boot"
+mtd2: 00400000 00020000 "kernel"
+mtd3: 06000000 00020000 "stock-slots"
+mtd4: 00020000 00020000 "romfile"
+mtd5: 00020000 00020000 "config"
+mtd6: 00020000 00020000 "radio"
+mtd7: 00ec0000 00020000 "reserve_area"
+
+ARBACKUP-0
+~ # cat /sys/class/mtd/mtd0/flags; printf '\nARBACKUP-%s\n' "$?"
+0x0
+
+ARBACKUP-0
+~ # test -c /dev/mtd0ro && test -b /dev/sda1; printf '\nARBACKUP-%s\n' "$?"
+
+ARBACKUP-0
+~ # test -c /dev/mtd0 || mknod /dev/mtd0 c 90 0; printf '\nARBACKUP-%s\n' "$?"
+
+ARBACKUP-0
+~ # cat /proc/mounts; printf '\nARBACKUP-%s\n' "$?"
+rootfs / rootfs rw,size=56856k,nr_inodes=14214 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,relatime 0 0
+/dev/sda1 /mnt/usb vfat rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro 0 0
+
+ARBACKUP-0
+~ # df -h /mnt/usb; printf '\nARBACKUP-%s\n' "$?"
+Filesystem                Size      Used Available Use% Mounted on
+/dev/sda1                 7.5G      1.3G      6.2G  17% /mnt/usb
+
+ARBACKUP-0
+~ # test ! -e /mnt/usb/archer-c5v-stock-nand-oob.bin && test ! -e /mnt/usb/arche
+r-c5v-stock-nand-oob.bin.sha256 && test -f /mnt/usb/archer-c5v-stock-nand-oob.bi
+n.raw.partial; printf '\nARBACKUP-%s\n' "$?"
+
+ARBACKUP-0
+~ # test "$(wc -c < /mnt/usb/archer-c5v-stock-nand-oob.bin.raw.partial)" -eq 138
+412032 && echo 138412032; printf '\nARBACKUP-%s\n' "$?"
+[  228.476875] econet_eth 1fb50000.ethernet: re-synced MT7530 TRGMII path
+[  228.493331] econet_eth 1fb50000.ethernet: configured external MT7530 VLAN split: lan vid 1 ports 0xf, wan untagged vid 2, wan tagged vid 35 port 4, cpu port 6 tagged
+[  228.508389] econet_eth 1fb50000.ethernet: re-applied external MT7530 TRGMII/VLAN split attempt 5/5
+138412032
+
+ARBACKUP-0
+~ # sha256sum /mnt/usb/archer-c5v-stock-nand-oob.bin.raw.partial; printf '\nARBA
+CKUP-%s\n' "$?"
+6bc8dd70e6b18169eede40e1282a30cb488e7c9bc53b8537a2b38b533ad55a51  /mnt/usb/archer-c5v-stock-nand-oob.bin.raw.partial
+
+ARBACKUP-0
+~ # sh -c 'set -o pipefail; nanddump --noecc --oob --bb=dumpbad /dev/mtd0 | sha2
+56sum'; printf '\nARBACKUP-%s\n' "$?"
+Block size 131072, page size 2048, OOB size 64
+Dumping data starting at 0x00000000 and ending at 0x08000000...
+6bc8dd70e6b18169eede40e1282a30cb488e7c9bc53b8537a2b38b533ad55a51  -
+
+ARBACKUP-0
+~ # test ! -e /mnt/usb/archer-c5v-stock-nand-oob.bin && mv /mnt/usb/archer-c5v-s
+tock-nand-oob.bin.raw.partial /mnt/usb/archer-c5v-stock-nand-oob.bin; printf '\n
+ARBACKUP-%s\n' "$?"
+
+ARBACKUP-0
+~ # (set -C; printf "%s  %s\n" 6bc8dd70e6b18169eede40e1282a30cb488e7c9bc53b8537a
+2b38b533ad55a51 archer-c5v-stock-nand-oob.bin > /mnt/usb/archer-c5v-stock-nand-o
+ob.bin.sha256); printf '\nARBACKUP-%s\n' "$?"
+
+ARBACKUP-0
+~ # cat /mnt/usb/archer-c5v-stock-nand-oob.bin.sha256 && sync && umount /mnt/usb
+; printf '\nARBACKUP-%s\n' "$?"
+6bc8dd70e6b18169eede40e1282a30cb488e7c9bc53b8537a2b38b533ad55a51  archer-c5v-stock-nand-oob.bin
+
+ARBACKUP-0
+~ # 

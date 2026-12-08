@@ -1,0 +1,154 @@
+kernel=/dev/mtd2 ubi=/dev/mtd3
+c5v-install-kernel.bin: OK
+c5v-install-ubi.bin: OK
+== kernel: erase + write
+Erasing 4096 Kibyte @ 0 --  0 % complete Erasing 4096 Kibyte @ 0 -- 100 % complete 
+Writing data to block 0 at offset 0x0
+Writing data to block 1 at offset 0x20000
+Writing data to block 2 at offset 0x40000
+Writing data to block 3 at offset 0x60000
+Writing data to block 4 at offset 0x80000
+Writing data to block 5 at offset 0xa0000
+Writing data to block 6 at offset 0xc0000
+Writing data to block 7 at offset 0xe0000
+Writing data to block 8 at offset 0x100000
+Writing data to block 9 at offset 0x120000
+Writing data to block 10 at offset 0x140000
+Writing data to block 11 at offset 0x160000
+Writing data to block 12 at offset 0x180000
+Writing data to block 13 at offset 0x1a0000
+Writing data to block 14 at offset 0x1c0000
+Writing data to block 15 at offset 0x1e0000
+Writing data to block 16 at offset 0x200000
+Writing data to block 17 at offset 0x220000
+Writing data to block 18 at offset 0x240000
+Writing data to block 19 at offset 0x260000
+Writing data to block 20 at offset 0x280000
+Writing data to block 21 at offset 0x2a0000
+Writing data to block 22 at offset 0x2c0000
+Writing data to block 23 at offset 0x2e0000
+Writing data to block 24 at offset 0x300000
+Writing data to block 25 at offset 0x320000
+Writing data to block 26 at offset 0x340000
+Writing data to block 27 at offset 0x360000
+Writing data to block 28 at offset 0x380000
+Writing data to block 29 at offset 0x3a0000
+Writing data to block 30 at offset 0x3c0000
+Writing data to block 31 at offset 0x3e0000
+readback OK mtd2 ee5618491a8d810c8cc424924e95b8fd4e0acf7e98c95a25dbdc9a77d1f84d6e
+== ubi: erase whole partition + write
+Erasing 98304 Kibyte @ 0 --  0 % complete Erasing 98304 Kibyte @ 0 -- 100 % complete 
+Writing data to block 0 at offset 0x0
+Writing data to block 1 at offset 0x20000
+Writing data to block 2 at offset 0x40000
+Writing data to block 3 at offset 0x60000
+Writing data to block 4 at offset 0x80000
+Writing data to block 5 at offset 0xa0000
+Writing data to block 6 at offset 0xc0000
+Writing data to block 7 at offset 0xe0000
+Writing data to block 8 at offset 0x100000
+Writing data to block 9 at offset 0x120000
+Writing data to block 10 at offset 0x140000
+Writing data to block 11 at offset 0x160000
+Writing data to block 12 at offset 0x180000
+Writing data to block 13 at offset 0x1a0000
+Writing data to block 14 at offset 0x1c0000
+Writing data to block 15 at offset 0x1e0000
+Writing data to block 16 at offset 0x200000
+Writing data to block 17 at offset 0x220000
+Writing data to block 18 at offset 0x240000
+Writing data to block 19 at offset 0x260000
+Writing data to block 20 at offset 0x280000
+Writing data to block 21 at offset 0x2a0000
+Writing data to block 22 at offset 0x2c0000
+Writing data to block 23 at offset 0x2e0000
+Writing data to block 24 at offset 0x300000
+Writing data to block 25 at offset 0x320000
+Writing data to block 26 at offset 0x340000
+Writing data to block 27 at offset 0x360000
+Writing data to block 28 at offset 0x380000
+Writing data to block 29 at offset 0x3a0000
+Writing data to block 30 at offset 0x3c0000
+Writing data to block 31 at offset 0x3e0000
+Writing data to block 32 at offset 0x400000
+Writing data to block 33 at offset 0x420000
+Writing data to block 34 at offset 0x440000
+Writing data to block 35 at offset 0x460000
+Writing data to block 36 at offset 0x480000
+Writing data to block 37 at offset 0x4a0000
+Writing data to block 38 at offset 0x4c0000
+Writing data to block 39 at offset 0x4e0000
+Writing data to block 40 at offset 0x500000
+Writing data to block 41 at offset 0x520000
+Writing data to block 42 at offset 0x540000
+Writing data to block 43 at offset 0x560000
+Writing data to block 44 at offset 0x580000
+Writing data to block 45 at offset 0x5a0000
+Writing data to block 46 at offset 0x5c0000
+Writing data to block 47 at offset 0x5e0000
+Writing data to block 48 at offset 0x600000
+Writing data to block 49 at offset 0x620000
+Writing data to block 50 at offset 0x640000
+Writing data to block 51 at offset 0x660000
+Writing data to block 52 at offset 0x680000
+Writing data to block 53 at offset 0x6a0000
+Writing data to block 54 at offset 0x6c0000
+Writing data to block 55 at offset 0x6e0000
+Writing data to block 56 at offset 0x700000
+Writing data to block 57 at offset 0x720000
+Writing data to block 58 at offset 0x740000
+Writing data to block 59 at offset 0x760000
+Writing data to block 60 at offset 0x780000
+Writing data to block 61 at offset 0x7a0000
+Writing data to block 62 at offset 0x7c0000
+Writing data to block 63 at offset 0x7e0000
+Writing data to block 64 at offset 0x800000
+Writing data to block 65 at offset 0x820000
+Writing data to block 66 at offset 0x840000
+Writing data to block 67 at offset 0x860000
+Writing data to block 68 at offset 0x880000
+Writing data to block 69 at offset 0x8a0000
+Writing data to block 70 at offset 0x8c0000
+Writing data to block 71 at offset 0x8e0000
+Writing data to block 72 at offset 0x900000
+Writing data to block 73 at offset 0x920000
+Writing data to block 74 at offset 0x940000
+Writing data to block 75 at offset 0x960000
+Writing data to block 76 at offset 0x980000
+Writing data to block 77 at offset 0x9a0000
+Writing data to block 78 at offset 0x9c0000
+Writing data to block 79 at offset 0x9e0000
+Writing data to block 80 at offset 0xa00000
+Writing data to block 81 at offset 0xa20000
+Writing data to block 82 at offset 0xa40000
+Writing data to block 83 at offset 0xa60000
+Writing data to block 84 at offset 0xa80000
+Writing data to block 85 at offset 0xaa0000
+Writing data to block 86 at offset 0xac0000
+Writing data to block 87 at offset 0xae0000
+Writing data to block 88 at offset 0xb00000
+Writing data to block 89 at offset 0xb20000
+Writing data to block 90 at offset 0xb40000
+Writing data to block 91 at offset 0xb60000
+Writing data to block 92 at offset 0xb80000
+Writing data to block 93 at offset 0xba0000
+Writing data to block 94 at offset 0xbc0000
+Writing data to block 95 at offset 0xbe0000
+Writing data to block 96 at offset 0xc00000
+Writing data to block 97 at offset 0xc20000
+Writing data to block 98 at offset 0xc40000
+Writing data to block 99 at offset 0xc60000
+Writing data to block 100 at offset 0xc80000
+Writing data to block 101 at offset 0xca0000
+Writing data to block 102 at offset 0xcc0000
+Writing data to block 103 at offset 0xce0000
+Writing data to block 104 at offset 0xd00000
+Writing data to block 105 at offset 0xd20000
+Writing data to block 106 at offset 0xd40000
+Writing data to block 107 at offset 0xd60000
+Writing data to block 108 at offset 0xd80000
+Writing data to block 109 at offset 0xda0000
+Written 451 blocks containing only 0xff bytes
+Those block may be incorrectly treated as empty!
+readback OK mtd3 36598ee4dd5e91ef3ac514e202fd90fc29dd9de0bafa58d7abb932ca07d850af
+INSTALL-OK

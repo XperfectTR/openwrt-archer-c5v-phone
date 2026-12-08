@@ -35,3 +35,17 @@ git-src
 .cproject
 .ccache
 .vscode*
+/archer-c5v-stock-nand/
+/serial_*.log
+/serial.sh
+*.bin.private
+/openwrt-archer-c5v/tools/kmod-emu/*.txt
+# large local build outputs: publish images as GitHub release assets instead
+/openwrt-archer-c5v/artifacts/*.bin
+/openwrt-archer-c5v/artifacts/*.elf
+/openwrt-archer-c5v/artifacts/*.cpio
+/openwrt-archer-c5v/artifacts/*.ubi
+/openwrt-archer-c5v/artifacts/*.lzma
+/openwrt-archer-c5v/artifacts/*.tar.gz
+/openwrt-archer-c5v/logs/build.log
+__pycache__/

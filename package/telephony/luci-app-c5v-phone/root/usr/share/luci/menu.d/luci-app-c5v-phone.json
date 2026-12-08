@@ -1,0 +1,14 @@
+{
+	"admin/services/c5v-phone": {
+		"title": "Phone",
+		"order": 60,
+		"action": {
+			"type": "view",
+			"path": "c5v-phone"
+		},
+		"depends": {
+			"acl": [ "luci-app-c5v-phone" ],
+			"uci": { "c5v-phone": true }
+		}
+	}
+}

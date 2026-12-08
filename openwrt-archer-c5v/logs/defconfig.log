@@ -1,0 +1,387 @@
+
+WARNING: Makefile 'package/feeds/packages/alsa-lib/Makefile' has a dependency on 'audio-support', which does not exist
+WARNING: Makefile 'package/feeds/packages/bmx7-dnsupdate/Makefile' has a dependency on 'bmx7', which does not exist
+WARNING: Makefile 'package/feeds/packages/bmx7-dnsupdate/Makefile' has a dependency on 'bmx7-json', which does not exist
+WARNING: Makefile 'package/feeds/video/kmscon/Makefile' has a dependency on 'input-support', which does not exist
+WARNING: Makefile 'package/feeds/packages/libdrm/Makefile' has a dependency on 'video-support', which does not exist
+WARNING: Makefile 'package/feeds/packages/libevdev/Makefile' has a dependency on 'input-support', which does not exist
+WARNING: Makefile 'package/feeds/luci/luci-app-babeld/Makefile' has a dependency on 'babeld', which does not exist
+WARNING: Makefile 'package/feeds/luci/luci-app-bmx7/Makefile' has a dependency on 'bmx7', which does not exist
+WARNING: Makefile 'package/feeds/luci/luci-app-bmx7/Makefile' has a dependency on 'bmx7-uci-config', which does not exist
+WARNING: Makefile 'package/feeds/luci/luci-app-bmx7/Makefile' has a dependency on 'bmx7-json', which does not exist
+WARNING: Makefile 'package/feeds/luci/luci-app-bmx7/Makefile' has a dependency on 'bmx7-tun', which does not exist
+WARNING: Makefile 'package/feeds/luci/luci-app-bmx7/Makefile' has a dependency on 'bmx7-iwinfo', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/video/mesa/Makefile' has a dependency on 'accel-support', which does not exist
+WARNING: Makefile 'package/feeds/packages/nfs-kernel-server/Makefile' has a build dependency on 'libnl/host', which does not exist
+WARNING: Makefile 'package/feeds/packages/prometheus-node-exporter-lua/Makefile' has a dependency on 'bmx7', which does not exist
+WARNING: Makefile 'package/feeds/packages/prometheus-node-exporter-lua/Makefile' has a dependency on 'bmx7-json', which does not exist
+WARNING: Makefile 'package/feeds/packages/sane-backends/Makefile' has a dependency on 'scanner-support', which does not exist
+WARNING: Makefile 'package/feeds/packages/shairport-sync/Makefile' has a dependency on 'audio-support', which does not exist
+WARNING: Makefile 'package/feeds/packages/shairport-sync/Makefile' has a dependency on 'audio-support', which does not exist
+WARNING: Makefile 'package/feeds/packages/shairport-sync/Makefile' has a dependency on 'audio-support', which does not exist
+WARNING: Makefile 'package/feeds/packages/tvheadend/Makefile' has a dependency on 'dvb-support', which does not exist
+feeds/video/frameworks/qt5/qt5base/Config.in:18:error: recursive dependency detected!
+feeds/video/frameworks/qt5/qt5base/Config.in:18:	choice <choice> contains symbol PACKAGE_qt5base-gui
+tmp/.config-package.in:150406:	symbol PACKAGE_qt5base-gui depends on BUILD_qt5base-gui_OPENGL_OPENGLES2
+feeds/video/frameworks/qt5/qt5base/Config.in:23:	symbol BUILD_qt5base-gui_OPENGL_OPENGLES2 is part of choice <choice>
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:104195:error: recursive dependency detected!
+tmp/.config-package.in:104195:	symbol PACKAGE_gstreamer1-plugins-bad depends on PACKAGE_gstreamer1-plugins-bad
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:67943:error: recursive dependency detected!
+tmp/.config-package.in:67943:	symbol PACKAGE_luci-app-weechat depends on PACKAGE_weechat-full
+tmp/.config-package.in:110414:	symbol PACKAGE_weechat-full depends on PACKAGE_weechat-minimal
+tmp/.config-package.in:110445:	symbol PACKAGE_weechat-minimal is selected by PACKAGE_luci-app-weechat
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:134245:error: recursive dependency detected!
+tmp/.config-package.in:134245:	symbol PACKAGE_mpd-full depends on PACKAGE_mpd-full
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:104671:error: recursive dependency detected!
+tmp/.config-package.in:104671:	symbol PACKAGE_gstreamer1-plugins-good depends on PACKAGE_gstreamer1-plugins-good
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:17600:error: recursive dependency detected!
+tmp/.config-package.in:17600:	symbol PACKAGE_gzdoom depends on PACKAGE_gzdoom
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:17642:error: recursive dependency detected!
+tmp/.config-package.in:17642:	symbol PACKAGE_vice depends on PACKAGE_vice
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:64172:error: recursive dependency detected!
+tmp/.config-package.in:64172:	symbol PACKAGE_libsdl3 depends on PACKAGE_libsdl3
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:104474:error: recursive dependency detected!
+tmp/.config-package.in:104474:	symbol PACKAGE_gstreamer1-plugins-base depends on PACKAGE_gstreamer1-plugins-base
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:101346:error: recursive dependency detected!
+tmp/.config-package.in:101346:	symbol PACKAGE_gst1-libav depends on PACKAGE_gst1-libav
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150322:error: recursive dependency detected!
+tmp/.config-package.in:150322:	symbol PACKAGE_libgtk depends on PACKAGE_libgtk
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:65501:error: recursive dependency detected!
+tmp/.config-package.in:65501:	symbol PACKAGE_libwpewebkit depends on PACKAGE_libwpewebkit
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:64155:error: recursive dependency detected!
+tmp/.config-package.in:64155:	symbol PACKAGE_libsdl2-mixer depends on PACKAGE_libsdl2-mixer
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:64209:error: recursive dependency detected!
+tmp/.config-package.in:64209:	symbol PACKAGE_libsdl3-mixer depends on PACKAGE_libsdl3-mixer
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:134779:error: recursive dependency detected!
+tmp/.config-package.in:134779:	symbol PACKAGE_squeezelite-custom depends on SQUEEZELITE_WMA_ALAC
+tmp/.config-package.in:134871:	symbol SQUEEZELITE_WMA_ALAC depends on PACKAGE_squeezelite-custom
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150462:error: recursive dependency detected!
+tmp/.config-package.in:150462:	symbol PACKAGE_qt5base-plugin-input-evdevkeyboard depends on PACKAGE_qt5base-plugin-input-evdevkeyboard
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150522:error: recursive dependency detected!
+tmp/.config-package.in:150522:	symbol PACKAGE_qt5base-plugin-input-libinput depends on PACKAGE_qt5base-plugin-input-libinput
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150477:error: recursive dependency detected!
+tmp/.config-package.in:150477:	symbol PACKAGE_qt5base-plugin-input-evdevmouse depends on PACKAGE_qt5base-plugin-input-evdevmouse
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150492:error: recursive dependency detected!
+tmp/.config-package.in:150492:	symbol PACKAGE_qt5base-plugin-input-evdevtablet depends on PACKAGE_qt5base-plugin-input-evdevtablet
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150507:error: recursive dependency detected!
+tmp/.config-package.in:150507:	symbol PACKAGE_qt5base-plugin-input-evdevtouch depends on PACKAGE_qt5base-plugin-input-evdevtouch
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150550:error: recursive dependency detected!
+tmp/.config-package.in:150550:	symbol PACKAGE_qt5base-plugin-platforms-linuxfb depends on PACKAGE_qt5base-plugin-platforms-linuxfb
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150599:error: recursive dependency detected!
+tmp/.config-package.in:150599:	symbol PACKAGE_qt5base-plugin-platforms-vnc depends on PACKAGE_qt5base-plugin-platforms-vnc
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:138023:error: recursive dependency detected!
+tmp/.config-package.in:138023:	symbol PACKAGE_kmscube depends on PACKAGE_kmscube
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:60358:error: recursive dependency detected!
+tmp/.config-package.in:60358:	symbol PACKAGE_libdmapsharing depends on PACKAGE_libdmapsharing
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:127861:error: recursive dependency detected!
+tmp/.config-package.in:127861:	symbol PACKAGE_dmapd depends on PACKAGE_dmapd
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:57401:error: recursive dependency detected!
+tmp/.config-package.in:57401:	symbol PACKAGE_harfbuzz depends on PACKAGE_harfbuzz
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:57427:error: recursive dependency detected!
+tmp/.config-package.in:57427:	symbol PACKAGE_libcairo depends on PACKAGE_libcairo
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:57918:error: recursive dependency detected!
+tmp/.config-package.in:57918:	symbol PACKAGE_libpango depends on PACKAGE_libpango
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:60706:error: recursive dependency detected!
+tmp/.config-package.in:60706:	symbol PACKAGE_libextractor-plugin-gstreamer depends on PACKAGE_libextractor-plugin-gstreamer
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:104873:error: recursive dependency detected!
+tmp/.config-package.in:104873:	symbol PACKAGE_gstreamer1-plugins-ugly depends on PACKAGE_gstreamer1-plugins-ugly
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:57568:error: recursive dependency detected!
+tmp/.config-package.in:57568:	symbol PACKAGE_libepoxy depends on PACKAGE_libepoxy
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:142861:error: recursive dependency detected!
+tmp/.config-package.in:142861:	symbol PACKAGE_kmscon-mod-gl depends on PACKAGE_kmscon-mod-gl
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150535:error: recursive dependency detected!
+tmp/.config-package.in:150535:	symbol PACKAGE_qt5base-plugin-platforms-eglfs depends on PACKAGE_qt5base-plugin-platforms-eglfs
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150388:error: recursive dependency detected!
+tmp/.config-package.in:150388:	symbol PACKAGE_qt5base-examples depends on PACKAGE_qt5base-examples
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150862:error: recursive dependency detected!
+tmp/.config-package.in:150862:	symbol PACKAGE_qt5quick-quick depends on PACKAGE_qt5quick-quick
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150958:error: recursive dependency detected!
+tmp/.config-package.in:150958:	symbol PACKAGE_qt5virtualkeyboard depends on PACKAGE_qt5virtualkeyboard
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150706:error: recursive dependency detected!
+tmp/.config-package.in:150706:	symbol PACKAGE_qt5quick-qml-module-qtlabs-animation depends on PACKAGE_qt5quick-qml-module-qtlabs-animation
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150791:error: recursive dependency detected!
+tmp/.config-package.in:150791:	symbol PACKAGE_qt5quick-qml-module-qtquick depends on PACKAGE_qt5quick-qml-module-qtquick
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150439:error: recursive dependency detected!
+tmp/.config-package.in:150439:	symbol PACKAGE_qt5base-plugin-imageformats-ico depends on PACKAGE_qt5base-plugin-imageformats-ico
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150450:error: recursive dependency detected!
+tmp/.config-package.in:150450:	symbol PACKAGE_qt5base-plugin-imageformats-jpeg depends on PACKAGE_qt5base-plugin-imageformats-jpeg
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150566:error: recursive dependency detected!
+tmp/.config-package.in:150566:	symbol PACKAGE_qt5base-plugin-platforms-minimal depends on PACKAGE_qt5base-plugin-platforms-minimal
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150577:error: recursive dependency detected!
+tmp/.config-package.in:150577:	symbol PACKAGE_qt5base-plugin-platforms-minimalegl depends on PACKAGE_qt5base-plugin-platforms-minimalegl
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150588:error: recursive dependency detected!
+tmp/.config-package.in:150588:	symbol PACKAGE_qt5base-plugin-platforms-offscreen depends on PACKAGE_qt5base-plugin-platforms-offscreen
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150617:error: recursive dependency detected!
+tmp/.config-package.in:150617:	symbol PACKAGE_qt5base-printSupport depends on PACKAGE_qt5base-printSupport
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150883:error: recursive dependency detected!
+tmp/.config-package.in:150883:	symbol PACKAGE_qt5quick-quick-test depends on PACKAGE_qt5quick-quick-test
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150647:error: recursive dependency detected!
+tmp/.config-package.in:150647:	symbol PACKAGE_qt5base-widgets depends on PACKAGE_qt5base-widgets
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150906:error: recursive dependency detected!
+tmp/.config-package.in:150906:	symbol PACKAGE_qt5script-examples depends on PACKAGE_qt5script-examples
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150927:error: recursive dependency detected!
+tmp/.config-package.in:150927:	symbol PACKAGE_qt5script-scriptTools depends on PACKAGE_qt5script-scriptTools
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:138092:error: recursive dependency detected!
+tmp/.config-package.in:138092:	symbol PACKAGE_libsdl3-tests depends on PACKAGE_libsdl3-tests
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:64136:error: recursive dependency detected!
+tmp/.config-package.in:64136:	symbol PACKAGE_libsdl2-image depends on PACKAGE_libsdl2-image
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:64192:error: recursive dependency detected!
+tmp/.config-package.in:64192:	symbol PACKAGE_libsdl3-image depends on PACKAGE_libsdl3-image
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:17624:error: recursive dependency detected!
+tmp/.config-package.in:17624:	symbol PACKAGE_sdl3-doom depends on PACKAGE_sdl3-doom
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:64121:error: recursive dependency detected!
+tmp/.config-package.in:64121:	symbol PACKAGE_libsdl2-compat depends on PACKAGE_libsdl2-compat
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:66270:error: recursive dependency detected!
+tmp/.config-package.in:66270:	symbol PACKAGE_wpewebkit-driver depends on PACKAGE_wpewebkit-driver
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:66293:error: recursive dependency detected!
+tmp/.config-package.in:66293:	symbol PACKAGE_wpewebkit-minibrowser depends on PACKAGE_wpewebkit-minibrowser
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:138060:error: recursive dependency detected!
+tmp/.config-package.in:138060:	symbol PACKAGE_libgtk-demos depends on PACKAGE_libgtk-demos
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:138076:error: recursive dependency detected!
+tmp/.config-package.in:138076:	symbol PACKAGE_libgtk-utils depends on PACKAGE_libgtk-utils
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150667:error: recursive dependency detected!
+tmp/.config-package.in:150667:	symbol PACKAGE_qt5graphicaleffects depends on PACKAGE_qt5graphicaleffects
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150678:error: recursive dependency detected!
+tmp/.config-package.in:150678:	symbol PACKAGE_qt5quick-controls2 depends on PACKAGE_qt5quick-controls2
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150744:error: recursive dependency detected!
+tmp/.config-package.in:150744:	symbol PACKAGE_qt5quick-qml-module-qtlabs-sharedimage depends on PACKAGE_qt5quick-qml-module-qtlabs-sharedimage
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150754:error: recursive dependency detected!
+tmp/.config-package.in:150754:	symbol PACKAGE_qt5quick-qml-module-qtlabs-wavefrontmesh depends on PACKAGE_qt5quick-qml-module-qtlabs-wavefrontmesh
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150802:error: recursive dependency detected!
+tmp/.config-package.in:150802:	symbol PACKAGE_qt5quick-qml-module-qtquick-layouts depends on PACKAGE_qt5quick-qml-module-qtquick-layouts
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150822:error: recursive dependency detected!
+tmp/.config-package.in:150822:	symbol PACKAGE_qt5quick-qml-module-qtquick-shapes depends on PACKAGE_qt5quick-qml-module-qtquick-shapes
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150832:error: recursive dependency detected!
+tmp/.config-package.in:150832:	symbol PACKAGE_qt5quick-qml-module-qtquick-window2 depends on PACKAGE_qt5quick-qml-module-qtquick-window2
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150842:error: recursive dependency detected!
+tmp/.config-package.in:150842:	symbol PACKAGE_qt5quick-qml-module-qttest depends on PACKAGE_qt5quick-qml-module-qttest
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150873:error: recursive dependency detected!
+tmp/.config-package.in:150873:	symbol PACKAGE_qt5quick-quick-shapes depends on PACKAGE_qt5quick-quick-shapes
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150895:error: recursive dependency detected!
+tmp/.config-package.in:150895:	symbol PACKAGE_qt5quick-quick-widgets depends on PACKAGE_qt5quick-quick-widgets
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+tmp/.config-package.in:150940:error: recursive dependency detected!
+tmp/.config-package.in:150940:	symbol PACKAGE_qt5svg depends on PACKAGE_qt5svg
+For a resolution refer to Documentation/kbuild/kconfig-language.rst
+subsection "Kconfig recursive dependency limitations"
+
+#
+# configuration written to .config
+#

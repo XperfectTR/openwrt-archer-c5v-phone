@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Analog phone (SIP)"
+msgstr "Analog telefon (SIP)"
+
+msgid "Connect a regular analog telephone to the PHONE port and register it to your SIP provider. Lift the handset for dial tone, dial the number and wait 4 seconds or press # to call. Incoming calls ring the phone."
+msgstr "PHONE portuna normal bir analog telefon bağlayın ve SIP sağlayıcınıza kaydedin. Ahizeyi kaldırınca çevir sesi gelir; numarayı çevirip 4 saniye bekleyin ya da aramak için # tuşuna basın. Gelen aramalarda telefon çalar."
+
+msgid "Authentication user"
+msgstr "Kimlik doğrulama kullanıcısı"
+
+msgid "Bell 202 FSK"
+msgstr "Bell 202 FSK"
+
+msgid "Caller ID"
+msgstr "Arayan numara gösterimi"
+
+msgid "Dial timeout (s)"
+msgstr "Çevirme bekleme süresi (sn)"
+
+msgid "Display name"
+msgstr "Görünen ad"
+
+msgid "driver not loaded"
+msgstr "sürücü yüklü değil"
+
+msgid "Enable"
+msgstr "Etkinleştir"
+
+msgid "ETSI FSK (V.23)"
+msgstr "ETSI FSK (V.23)"
+
+msgid "Handset"
+msgstr "Ahize"
+
+msgid "Last phone event"
+msgstr "Son telefon olayı"
+
+msgid "Last SIP registration message"
+msgstr "Son SIP kayıt mesajı"
+
+msgid "Off"
+msgstr "Kapalı"
+
+msgid "off-hook"
+msgstr "kaldırıldı"
+
+msgid "on-hook"
+msgstr "yerinde"
+
+msgid "Only if your provider uses a different login than the username."
+msgstr "Yalnızca sağlayıcınız kullanıcı adından farklı bir giriş adı kullanıyorsa."
+
+msgid "Only the server name, e.g. sip.example.com (no sip: prefix or spaces)"
+msgstr "Yalnızca sunucu adı, örn. sip.example.com (sip: öneki ve boşluk olmadan)"
+
+msgid "Outbound proxy"
+msgstr "Giden proxy"
+
+msgid "Password"
+msgstr "Şifre"
+
+msgid "Phone port (SLIC)"
+msgstr "Telefon portu (SLIC)"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "running"
+msgstr "çalışıyor"
+
+msgid "Seconds after the last digit before the call is placed."
+msgstr "Son tuştan sonra aramanın başlaması için beklenecek saniye."
+
+msgid "Shows the caller's number on the phone display. Bell 202 works in Turkey (tested with Gigaset A270); try ETSI if nothing is shown."
+msgstr "Arayanın numarasını telefon ekranında gösterir. Türkiye'de Bell 202 çalışır (Gigaset A270 ile denendi); numara görünmezse ETSI'yi deneyin."
+
+msgid "SIP account"
+msgstr "SIP hesabı"
+
+msgid "SIP server / domain"
+msgstr "SIP sunucusu / alan adı"
+
+msgid "SIP service"
+msgstr "SIP servisi"
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "stopped"
+msgstr "durdu"
+
+msgid "Transport"
+msgstr "Taşıma protokolü"
+
+msgid "Username / number"
+msgstr "Kullanıcı adı / numara"
+
+msgid "Grant access to the analog phone (SIP) settings"
+msgstr "Analog telefon (SIP) ayarlarına erişim izni ver"

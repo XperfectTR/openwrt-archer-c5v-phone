@@ -1,0 +1,145 @@
+ELF Header:
+  Magic:   7f 45 4c 46 01 02 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, big endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           MIPS R3000
+  Version:                           0x1
+  Entry point address:               0x80020000
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          3974024 (bytes into file)
+  Flags:                             0x70001001, noreorder, o32, mips32r2
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         2
+  Size of section headers:           40 (bytes)
+  Number of section headers:         51
+  Section header string table index: 50
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  ABIFLAGS       0x013170 0x80023170 0x80023170 0x00018 0x00018 R   0x8
+  LOAD           0x010000 0x80020000 0x80020000 0x3b9ff0 0x8bc400 RWE 0x10000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .MIPS.abiflags 
+   01     .text .text.malloc .text.dec_vli .text.lzma_len .text.fill_temp .text.dict_repeat.part.0 .text.lzma_main .text.index_update .text.error .text.memmove .text.xz_crc32_init .text.xz_crc32 .text.xz_dec_reset .text.xz_dec_end .text.xz_dec_lzma2_run .text.xz_dec_lzma2_create .text.xz_dec_init .text.xz_dec_lzma2_reset .text.xz_dec_run .text.xz_dec_lzma2_end .text.__stack_chk_fail .text.decompress_kernel .text.memcpy .text.memset .text.__bswapsi2 .text.putc .text.puts .text.puthex .text.__ashldi3 .text.startup.main .MIPS.abiflags .rodata.error.str1.4 .rodata.xz_dec_lzma2_run .rodata.xz_dec_run.str1.4 .rodata.xz_dec_run .rodata.__stack_chk_fail.str1.4 .rodata.decompress_kernel.str1.4 .rodata.decompress_kernel .rodata.__stack_chk_guard .rodata.puthex.str1.4 .data .appended_dtb .bss .bss.xz_crc32_table .bss.malloc_count .bss.malloc_ptr .bss.free_mem_end_ptr .bss.free_mem_ptr 
+
+openwrt-archer-c5v/artifacts/recovery-zboot.elf:     file format elf32-tradbigmips
+
+
+Disassembly of section .text:
+
+80020000 <.text>:
+80020000:	00808025 	move	s0,a0
+80020004:	00a08825 	move	s1,a1
+80020008:	00c09025 	move	s2,a2
+8002000c:	00e09825 	move	s3,a3
+80020010:	3c04804e 	lui	a0,0x804e
+80020014:	24849ff0 	addiu	a0,a0,-24592
+80020018:	3c06808e 	lui	a2,0x808e
+8002001c:	24c6c400 	addiu	a2,a2,-15360
+80020020:	ac800000 	sw	zero,0(a0)
+80020024:	24840004 	addiu	a0,a0,4
+80020028:	14c4fffd 	bne	a2,a0,0x80020020
+8002002c:	00000000 	nop
+80020030:	3c04804e 	lui	a0,0x804e
+80020034:	24849ff0 	addiu	a0,a0,-24592
+80020038:	3c1d808e 	lui	sp,0x808e
+8002003c:	27bdbff0 	addiu	sp,sp,-16400
+80020040:	3c198002 	lui	t9,0x8002
+80020044:	27392bf8 	addiu	t9,t9,11256
+80020048:	0320f809 	jalr	t9
+8002004c:	00000000 	nop
+80020050:	02002025 	move	a0,s0
+80020054:	02202825 	move	a1,s1
+80020058:	02403025 	move	a2,s2
+8002005c:	02603825 	move	a3,s3
+80020060:	3c198180 	lui	t9,0x8180
+80020064:	37394368 	ori	t9,t9,0x4368
+80020068:	0320f809 	jalr	t9
+8002006c:	00000000 	nop
+80020070:	1000ffff 	b	0x80020070
+80020074:	00000000 	nop
+	...
+bin
+bin/busybox
+bin/cat
+bin/dmesg
+bin/hexdump
+bin/mkdir
+bin/mknod
+bin/mount
+bin/sh
+bin/sha256sum
+bin/uname
+dev
+init
+lib
+lib/ld-musl-mips-sf.so.1
+lib/libc.so
+lib/libgcc_s.so.1
+lib/libubox.so.20260523
+lib/modules
+lib/modules/6.18.34
+lib/modules/6.18.34/econet-eth.ko
+proc
+sbin
+sbin/insmod
+sbin/ip
+sbin/kmodloader
+sys
+usr
+usr/sbin
+usr/sbin/nanddump
+dev/console
+dev/null
+dev/zero
+dev/tty
+dev/tty0
+dev/tty1
+dev/random
+dev/urandom
+dev/pts
+
+/home/user/openwrt-tplink-archer-c5v/openwrt-archer-c5v/artifacts/archer-c5v-recovery-initramfs.bin
+3916168 bytes
+24eec86732b1091de7fdd8c5c28a3d63967cc0fcad30a6f8dc6dac347778cd46  openwrt-archer-c5v/artifacts/archer-c5v-recovery-initramfs.bin
+openwrt-archer-c5v/artifacts/archer-c5v-recovery-initramfs.bin: data
+00000000: 0080 8025 00a0 8825 00c0 9025 00e0 9825  ...%...%...%...%
+00000010: 3c04 804e 2484 9ff0 3c06 808e 24c6 c400  <..N$...<...$...
+00000020: ac80 0000 2484 0004 14c4 fffd 0000 0000  ....$...........
+00000030: 3c04 804e 2484 9ff0 3c1d 808e 27bd bff0  <..N$...<...'...
+00000040: 3c19 8002 2739 2bf8 0320 f809 0000 0000  <...'9+.. ......
+00000050: 0200 2025 0220 2825 0240 3025 0260 3825  .. %. (%.@0%.`8%
+00000060: 3c19 8180 3739 4368 0320 f809 0000 0000  <...79Ch. ......
+00000070: 1000 ffff 0000 0000 0000 0000 0000 0000  ................
+
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+12740         0x31C4          xz compressed data
+13248         0x33C0          xz compressed data
+3907568       0x3B9FF0        Flattened device tree, size: 8600 bytes, version: 17
+
+
+/home/user/openwrt-tplink-archer-c5v/openwrt-archer-c5v/artifacts/archer-c5v-recovery.dtb
+8600 bytes
+fe238acb0fb43691519b986f2cf99b51fe98d912121b04498489f1f1970e5755  openwrt-archer-c5v/artifacts/archer-c5v-recovery.dtb
+openwrt-archer-c5v/artifacts/archer-c5v-recovery.dtb: Device Tree Blob version 17, size=8600, boot CPU=0, string block size=992, DT structure block size=7552
+00000000: d00d feed 0000 2198 0000 0038 0000 1db8  ......!....8....
+00000010: 0000 0028 0000 0011 0000 0010 0000 0000  ...(............
+00000020: 0000 03e0 0000 1d80 0000 0000 0000 0000  ................
+00000030: 0000 0000 0000 0000 0000 0001 0000 0000  ................
+00000040: 0000 0003 0000 0022 0000 0000 7470 6c69  ......."....tpli
+00000050: 6e6b 2c61 7263 6865 722d 6335 7600 6563  nk,archer-c5v.ec
+00000060: 6f6e 6574 2c65 6e37 3531 3232 3100 0000  onet,en751221...
+00000070: 0000 0003 0000 0004 0000 000b 0000 0001  ................
+
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--------------------------------------------------------------------------------
+0             0x0             Flattened device tree, size: 8600 bytes, version: 17
+
