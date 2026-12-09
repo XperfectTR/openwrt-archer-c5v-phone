@@ -1,90 +1,100 @@
-# TP-Link Archer C5v — OpenWrt + Analog Telefon (SIP)
+# TP-Link Archer C5v — OpenWrt ve çalışan telefon girişi
 
 [Türkçe](#türkçe) · [English](#english)
 
 ## Türkçe
 
-TP-Link Archer C5v için OpenWrt. Cihaza kalıcı olarak (NAND) kurulur. **PHONE** portuna takılan normal bir ev telefonu, SIP hesabıyla gerçek telefon gibi çalışır.
+Archer C5v'nin arkasında **PHONE** yazan bir telefon girişi var. OpenWrt'de bu girişin bir sürücüsü yoktu; router'a OpenWrt kuran kişi telefonundan vazgeçmek zorunda kalıyordu. Bu projede o eksiği kapattık.
 
-### Donanım
+Router'a OpenWrt'yi kalıcı olarak kuruyorsunuz, evdeki sıradan telefonunuzu PHONE girişine takıyorsunuz ve SIP hesabınızı giriyorsunuz. Telefon eskisi gibi çalışıyor: ahizeyi kaldırınca çevir sesi geliyor, arandığınızda çalıyor, arayanın numarası ekranda görünüyor.
+
+Wi-Fi'nin iki bandı, kablolu ağ ve web arayüzünden güncelleme de çalışıyor. Yani router'ı evde her gün kullanabilirsiniz.
+
+### Neler çalışıyor?
+
+| | Durum |
+| --- | --- |
+| Kalıcı kurulum | ✅ Bir kez kurulur, router her açılışta OpenWrt ile gelir |
+| Güncelleme | ✅ Web arayüzünden, seri kablo gerekmeden |
+| Kablolu ağ (LAN / WAN) | ✅ |
+| 5 GHz Wi-Fi | ✅ Aynı anda hem yayın yapar hem başka bir ağa bağlanabilir |
+| 2,4 GHz Wi-Fi | ✅ |
+| Telefon: çevir sesi, tuşla arama, zil, konuşma | ✅ |
+| Arayanın numarası ve saat telefon ekranında | ✅ Gigaset A270H ile denendi |
+| Telefon ayar sayfası | ✅ LuCI → Hizmetler → Telefon (Türkçe ve İngilizce) |
+| İkinci telefon girişi | ⏳ Henüz yok, şimdilik yalnızca 1. giriş çalışıyor |
+
+### Cihazın içinde neler var?
 
 | Parça | Ayrıntı |
 | --- | --- |
-| İşlemci | EcoNet EN751221, MIPS 34Kc 900 MHz, 2 donanım iş parçacığı |
-| RAM | 128 MB DDR |
-| Flash | 128 MB SPI-NAND (ESMT F50L1G41LB) |
-| Ethernet | MT7530 Gigabit switch, WAN + LAN portları |
-| Wi-Fi 5 GHz | MT7612EN (AC) |
-| Wi-Fi 2,4 GHz | MT7592N |
+| İşlemci | EcoNet EN751221, MIPS 34Kc 900 MHz |
+| RAM | 128 MB |
+| Depolama | 128 MB SPI-NAND (ESMT F50L1G41LB) |
+| Ethernet | MT7530 Gigabit switch, WAN + LAN |
+| Wi-Fi 5 GHz | MediaTek MT7612E (802.11ac) |
+| Wi-Fi 2,4 GHz | MediaTek MT7603 (802.11n) |
 | USB | 1 adet |
-| Telefon | Microchip Le9642 SLIC, 2 analog telefon portu (FXS) |
+| Telefon | Microchip Le9642 SLIC, 2 analog telefon girişi (FXS) |
 | Seri port | 3,3 V UART, 115200 8N1 |
-
-### Bu projede eklenenler
-
-| Özellik | Durum |
-| --- | --- |
-| NAND'a kalıcı kurulum (seri port + USB bellek) | ✅ |
-| Sonraki güncellemeler arayüzden (sysupgrade) | ✅ |
-| LAN / WAN | ✅ |
-| 5 GHz Wi-Fi, aynı anda erişim noktası + istemci | ✅ |
-| **Telefon portu:** çevir sesi, tuşla arama, zil, konuşma | ✅ |
-| **Arayan numara ve saat** telefon ekranında | ✅ Gigaset A270H ile denendi |
-| SIP ayar sayfası (LuCI → Hizmetler → Telefon), Türkçe/İngilizce | ✅ |
-| 2,4 GHz Wi-Fi | ✅ Yeniden başlatmadan sonra da geliyor (MT7603 sürücü düzeltmesi) |
-| 2. telefon portu | ⏳ Yazılım şimdilik 1. portu kullanıyor |
 
 ### Kurulum
 
-> ⚠️ Kurulum stok yazılımı siler. Bootloader, Wi-Fi kalibrasyonu ve cihaz ayar alanlarına dokunulmaz. Tüm sorumluluk size aittir.
+İlk kurulumu router'ın kartındaki seri port üzerinden yapıyoruz. Gözünüzü korkutmasın: adımlar belli, toplamda yarım saat kadar sürüyor ve bunun çoğu beklemekle geçiyor. Bir kez kurduktan sonra seri kabloya bir daha ihtiyacınız kalmıyor; sonraki güncellemeler web arayüzünden yapılıyor.
 
-**Gerekenler**
-- 3,3 V USB-TTL seri adaptör (CH340, CP2102 vb.)
-- FAT32 biçimli USB bellek
-- Linux bilgisayar ve Ethernet kablosu
+> ⚠️ **Başlamadan önce:** Kurulum router'daki stok yazılımı siler. Bootloader'a, Wi-Fi kalibrasyonuna ve cihaz ayar bölümlerine dokunmuyoruz, yani Wi-Fi ayarları yerinde kalıyor. Yine de kasayı açıp karta bağlanıyorsunuz; sorumluluk sizde. Stok yazılıma geri dönme ihtimaliniz varsa önce yedek alın: [docs/backup.md](openwrt-archer-c5v/docs/backup.md) (ileri seviye).
+
+**Neler lazım?**
+- 3,3 V bir USB-TTL seri adaptör. CH340 ya da CP2102 gibi ucuz bir adaptör iş görür.
+- FAT32 biçimli bir USB bellek
+- Linux yüklü bir bilgisayar ve bir Ethernet kablosu
 - [Releases](../../releases) sayfasındaki dosyalar
 
-**1. Seri bağlantı**
+#### 1. Seri kabloyu bağlayın
 
-Kasayı açın. Seri port, kartta soğutucunun sol altındaki 4 delikli **J1050** konnektörüdür. Pin sırası soldan sağa: **VCC, GND, RX, TX**.
+Kasayı açın. Soğutucunun sol altında 4 delikli küçük bir konnektör göreceksiniz: **J1050**. Pinler soldan sağa **VCC, GND, RX, TX**.
 
-Adaptörü şöyle bağlayın: **GND–GND, adaptör TX → router RX, adaptör RX → router TX**. **VCC (3,3 V) bağlamayın.**
+![Archer C5v seri port pinleri (J1050)](openwrt-archer-c5v/docs/images/uart-pinout.webp)
 
-![UART pinleri (J1050)](openwrt-archer-c5v/docs/images/uart-pinout.webp)
+Bağlantı çapraz yapılır: adaptörün **TX**'i router'ın **RX**'ine, adaptörün **RX**'i router'ın **TX**'ine gider. İki **GND** birbirine bağlanır.
 
-Bilgisayarda:
+**VCC'yi (3,3 V) bağlamayın.** Router kendi adaptöründen beslenir; seri adaptörden ayrıca güç vermek gereksizdir ve karta zarar verebilir.
+
+Bilgisayarda seri terminali açın. Adaptör genelde `/dev/ttyUSB0` olarak görünür:
 ```sh
 sudo apt install picocom lrzsz
 picocom -b 115200 --send-cmd "sx -vv -b" /dev/ttyUSB0
 ```
 
-**2. USB belleği hazırlayın**
+> 💡 Ekranda `ÿÿÿ` gibi anlamsız karakterler görüyorsanız GND kablosu tam oturmamıştır. Bizim de başımıza geldi; kabloyu sıkıca takınca düzelir.
 
-Releases'taki şu dosyaları USB belleğin içine kopyalayın:
-- `archer-c5v-usb-rootfs-v2.tar.gz`
-- `archer-c5v-usb-rootfs-v2.tar.gz.sha256`
+#### 2. USB belleği hazırlayın
+
+Releases sayfasından şu dosyaları USB belleğe kopyalayın:
+- `archer-c5v-usb-rootfs-v2.tar.gz` ve `archer-c5v-usb-rootfs-v2.tar.gz.sha256`
 - `boot-openwrt-from-usb-v2.sh`
-- `c5v-install-kernel.bin`
-- `c5v-install-ubi.bin`
-- `c5v-install.sha256`
+- `c5v-install-kernel.bin`, `c5v-install-ubi.bin` ve `c5v-install.sha256`
 - `nand-install.sh`
 
-USB belleği router'a takın.
+`archer-c5v-installer-initramfs.bin` bilgisayarda kalsın; onu birazdan seri kablo üzerinden göndereceğiz. Belleği router'ın USB girişine takın.
 
-**3. Kurulum sistemini başlatın**
+#### 3. Küçük kurulum sistemini gönderin
 
-Router'ı açın ve hemen bir tuşa basın. Ekranda `bldr>` yazmalı.
+Router'ı açın ve hemen klavyeden bir tuşa basın. Açılış durur ve ekranda `bldr>` yazısını görürsünüz. Bu, router'ın kendi açılış yazılımı (bootloader).
+
+Router'a seri kablodan bir dosya geleceğini söyleyelim:
 ```
 bldr> xmdm 80020000 454bc4
 ```
-Sonra picocom'da `Ctrl-A`, ardından `Ctrl-S` tuşlarına basın ve `archer-c5v-installer-initramfs.bin` dosyasını gönderin. Gönderim yaklaşık 8 dakika sürer. Bitince:
+Şimdi picocom'da önce `Ctrl-A`, sonra `Ctrl-S` tuşlarına basın ve `archer-c5v-installer-initramfs.bin` dosyasını seçin. Aktarım 8 dakika kadar sürer; bu sırada kablolara dokunmayın. Bitince gönderdiğimiz sistemi başlatın:
 ```
 bldr> jump 80020000
 ```
+<sub>`454bc4`, gönderilen dosyanın boyutudur (onaltılık). Kendi derlediğiniz bir dosyayı gönderecekseniz bu sayıyı `printf '%x\n' $(stat -c%s dosya.bin)` ile hesaplayın.</sub>
 
-**4. USB'deki OpenWrt'yi açın**
+#### 4. USB bellekteki OpenWrt'yi açın
 
-`~ #` istemi gelince şu satırları **tek tek** yazın:
+Birkaç saniye sonra ekranda `~ #` işaretini göreceksiniz. Aşağıdaki satırları **tek tek** yazıp her birinden sonra Enter'a basın:
 ```
 usb-scan
 mkdir -p /mnt/usb
@@ -92,141 +102,165 @@ mount -o ro /dev/sda1 /mnt/usb
 /bin/busybox cp /mnt/usb/boot-openwrt-from-usb-v2.sh /boot-openwrt-from-usb-v2.sh
 . /boot-openwrt-from-usb-v2.sh
 ```
-Bu ekranda `exit` yazmayın, cihaz yeniden başlar.
+Son satır USB bellekteki OpenWrt'yi başlatır. Bu ekranda `exit` yazmayın; yazarsanız router yeniden başlar ve 3. adıma dönmeniz gerekir.
 
-**5. NAND'a yazın**
+#### 5. OpenWrt'yi router'a kalıcı olarak yazın
 
-Birkaç saniye sonra OpenWrt açılır. Seri ekranda Enter'a basın ve yazın:
+Asıl iş bu adımda. OpenWrt açılınca seri ekranda Enter'a basın ve şunları yazın:
 ```
 mkdir -p /mnt/usb && mount /dev/sda1 /mnt/usb
 sh /mnt/usb/nand-install.sh /mnt/usb
 ```
-Betik dosyaları kontrol eder, yazar ve yazdığını geri okuyup doğrular. Sonunda **`INSTALL-OK`** yazmalı. Başka bir şey yazarsa yeniden başlatmayın, çıktıyı saklayın.
+Betik önce dosyaların sağlam olduğunu kontrol eder, sonra yazar, en sonda da yazdıklarını geri okuyup karşılaştırır. Her şey yolundaysa en sonda **`INSTALL-OK`** yazısını görürsünüz.
 
-**6. Yeniden başlatın**
+Başka bir şey çıkarsa router'ı yeniden başlatmayın. Ekrandaki çıktıyı kopyalayıp bir [issue](../../issues) açın, birlikte bakalım.
+
+#### 6. Yeniden başlatın, hepsi bu!
+
 ```
 reboot
 ```
-Cihaz artık OpenWrt ile açılır. Bilgisayarı LAN portuna bağlayıp `http://192.168.1.1` adresine girin. Kullanıcı `root`; ilk iş **Sistem → Yönetim**'den şifre koyun. Seri kabloya artık gerek yok.
+Router artık OpenWrt ile açılıyor. Bilgisayarınızı bir LAN girişine bağlayıp tarayıcıdan `http://192.168.1.1` adresine girin. Kullanıcı adı `root`, şifre henüz yok. İlk iş olarak **Sistem → Yönetim** sayfasından bir şifre koyun.
 
-### Sonraki güncellemeler
+Seri kabloyu çıkarıp kasayı kapatabilirsiniz.
 
-**Sistem → Yedekle/Yükle** sayfasından `...-squashfs-sysupgrade.bin` dosyasını yükleyin.
+### Güncelleme
 
-### WAN ayarı
+Yeni bir sürüm çıktığında seri kabloya gerek yok. Releases'tan `...-squashfs-sysupgrade.bin` dosyasını indirip **Sistem → Yedekle/Yükle** sayfasından yükleyin. Ayarlarınız ve telefon dosyanız korunur.
 
-WAN portu altyapıya göre VLAN kullanır: Türk Telekom altyapısında `eth0.35`, Superonline altyapısında `eth0.2` (**Ağ → Arayüzler → wan → Cihaz**).
+### İnternet bağlanmıyorsa: WAN ayarı
 
-### Telefon ayarı
+Türkiye'de altyapılar WAN tarafında VLAN kullanıyor. İnternet gelmiyorsa büyük ihtimalle sebep budur. **Ağ → Arayüzler → wan → Cihaz** alanını altyapınıza göre seçin:
+- Türk Telekom altyapısı: `eth0.35`
+- Superonline altyapısı: `eth0.2`
 
-1. Telefonu **PHONE** portuna takın.
-2. **Hizmetler → Telefon** sayfasında SIP sunucusu, kullanıcı adı ve şifreyi girin, **Etkin**'i işaretleyip kaydedin.
-3. Ahizeyi kaldırın, çevir sesi gelir. Numarayı çevirip 4 saniye bekleyin ya da `#`'e basın.
+### Telefonu bağlama
 
-Telefon çipinin başlatma dosyası (`c5v-fxs.bin`) cihaza özeldir ve lisans gereği burada dağıtılmaz. Her kullanıcı bu dosyayı kendi cihazının stok yazılımından bir kez üretir: [docs/phone.md](openwrt-archer-c5v/docs/phone.md).
+1. Telefonu router'ın **PHONE** girişine takın.
+2. **Hizmetler → Telefon** sayfasına SIP sağlayıcınızın verdiği sunucu, kullanıcı adı ve şifreyi girin. **Etkin**'i işaretleyip kaydedin.
+3. Ahizeyi kaldırın, çevir sesini duyacaksınız. Numarayı çevirin ve 4 saniye bekleyin ya da `#` tuşuna basın.
 
-### Derleme
+**Bir not:** Telefon çipini başlatan küçük bir dosya var (`c5v-fxs.bin`). Bu dosya her cihaza özel ve Microchip lisansı nedeniyle burada paylaşamıyoruz. Kendi cihazınızın stok yazılımından bir kez üretmeniz yeterli. Nasıl yapılacağı burada anlatılıyor: [docs/phone.md](openwrt-archer-c5v/docs/phone.md).
+
+### Kendiniz derlemek isterseniz
 
 ```sh
 ./scripts/feeds update -a && ./scripts/feeds install -a
 make menuconfig   # EcoNet / EN751221 / TP-Link Archer C5v
 make -j$(nproc)
 ```
-Telefon paketleri: `kmod-c5v-fxs` (sürücü), `c5v-phone` (baresip modülü ve servis), `luci-app-c5v-phone` (arayüz sayfası). Teknik ayrıntılar: [docs/fxs-analysis.md](openwrt-archer-c5v/docs/fxs-analysis.md).
+Telefonla ilgili paketler şunlar:
+- `kmod-c5v-fxs`: sürücü
+- `c5v-phone`: baresip modülü ve servis
+- `luci-app-c5v-phone`: ayar sayfası
 
-### Teşekkür
+İşin teknik tarafını merak ediyorsanız: [docs/fxs-analysis.md](openwrt-archer-c5v/docs/fxs-analysis.md).
 
-- Temel Archer C5v OpenWrt portu: Emre Yavuzalp
-- OpenWrt projesi ve EcoNet platform geliştiricileri
+### Teşekkürler
+
+- Archer C5v için ilk OpenWrt portunu hazırlayan **Emre Yavuzalp**
+- OpenWrt projesi ve EcoNet platformu üzerinde çalışan geliştiriciler
 - [baresip](https://github.com/baresip/baresip)
 
-Kaynak dosyalar kendi lisanslarını korur (OpenWrt: GPL-2.0). Yazılım "olduğu gibi" sunulur, garanti verilmez.
+Bir sorun yaşarsanız ya da bir şey önermek isterseniz [issue](../../issues) açmaktan çekinmeyin.
+
+Kaynak dosyalar kendi lisanslarını korur (OpenWrt: GPL-2.0). Yazılım olduğu gibi sunulur, herhangi bir garanti verilmez.
 
 ---
 
 ## English
 
-OpenWrt for the TP-Link Archer C5v, installed permanently to NAND. A regular home phone plugged into the **PHONE** port works as a real phone over a SIP account.
+The Archer C5v has a phone jack on the back, labeled **PHONE**. OpenWrt had no driver for it, so anyone who put OpenWrt on this router had to give up their phone. This project fixes that.
 
-### Hardware
+You install OpenWrt on the router permanently, plug your ordinary home phone into the PHONE jack and enter your SIP account. The phone then works the way it always did: you get a dial tone when you lift the handset, it rings when someone calls, and the caller's number shows on its display.
+
+Both Wi-Fi bands, wired networking and upgrades from the web interface work too, so the router is ready for everyday use at home.
+
+### What works
+
+| | Status |
+| --- | --- |
+| Permanent install | ✅ Install once; the router boots OpenWrt every time |
+| Upgrades | ✅ From the web interface, no serial cable needed |
+| Wired network (LAN / WAN) | ✅ |
+| 5 GHz Wi-Fi | ✅ Can run an access point and join another network at the same time |
+| 2.4 GHz Wi-Fi | ✅ |
+| Phone: dial tone, keypad dialing, ringing, talking | ✅ |
+| Caller's number and time on the phone's display | ✅ Tested with a Gigaset A270H |
+| Phone settings page | ✅ LuCI → Services → Phone (English and Turkish) |
+| Second phone jack | ⏳ Not yet; only jack 1 works for now |
+
+### What's inside
 
 | Part | Details |
 | --- | --- |
-| CPU | EcoNet EN751221, MIPS 34Kc 900 MHz, 2 hardware threads |
-| RAM | 128 MB DDR |
-| Flash | 128 MB SPI-NAND (ESMT F50L1G41LB) |
-| Ethernet | MT7530 Gigabit switch, WAN + LAN ports |
-| Wi-Fi 5 GHz | MT7612EN (AC) |
-| Wi-Fi 2.4 GHz | MT7592N |
+| CPU | EcoNet EN751221, MIPS 34Kc 900 MHz |
+| RAM | 128 MB |
+| Storage | 128 MB SPI-NAND (ESMT F50L1G41LB) |
+| Ethernet | MT7530 Gigabit switch, WAN + LAN |
+| Wi-Fi 5 GHz | MediaTek MT7612E (802.11ac) |
+| Wi-Fi 2.4 GHz | MediaTek MT7603 (802.11n) |
 | USB | 1 port |
-| Phone | Microchip Le9642 SLIC, 2 analog phone ports (FXS) |
+| Phone | Microchip Le9642 SLIC, 2 analog phone jacks (FXS) |
 | Serial | 3.3 V UART, 115200 8N1 |
-
-### What this project adds
-
-| Feature | Status |
-| --- | --- |
-| Permanent NAND install (serial + USB stick) | ✅ |
-| Later upgrades from the web UI (sysupgrade) | ✅ |
-| LAN / WAN | ✅ |
-| 5 GHz Wi-Fi, access point and client at the same time | ✅ |
-| **Phone port:** dial tone, DTMF dialing, ringing, two-way audio | ✅ |
-| **Caller ID with time** on the phone's display | ✅ Tested with a Gigaset A270H |
-| SIP settings page (LuCI → Services → Phone), English/Turkish | ✅ |
-| 2.4 GHz Wi-Fi | ✅ Also comes back after a reboot (MT7603 driver fix) |
-| Second phone port | ⏳ Software uses port 1 for now |
 
 ### Installation
 
-> ⚠️ This erases the stock firmware. The bootloader, Wi-Fi calibration and device config areas are kept. You do this at your own risk.
+The first install goes through the serial port on the router's board. Don't let that put you off: the steps are clear, the whole thing takes about half an hour, and most of that is waiting. Once it's done you won't need the serial cable again, because later upgrades go through the web interface.
 
-**You need**
-- A 3.3 V USB-TTL serial adapter (CH340, CP2102, …)
-- A FAT32 USB stick
-- A Linux PC and an Ethernet cable
+> ⚠️ **Before you start:** This erases the router's stock firmware. The bootloader, the Wi-Fi calibration and the device config areas are left alone, so your Wi-Fi calibration stays in place. You are still opening the case and connecting to the board, so you do this at your own risk. If you might want to go back to the stock firmware, make a backup first: [docs/backup.md](openwrt-archer-c5v/docs/backup.md) (advanced).
+
+**What you need**
+- A 3.3 V USB-TTL serial adapter. A cheap CH340 or CP2102 adapter does the job.
+- A USB stick formatted as FAT32
+- A Linux computer and an Ethernet cable
 - The files from the [Releases](../../releases) page
 
-**1. Serial connection**
+#### 1. Connect the serial cable
 
-Open the case. The serial port is the 4-hole header **J1050**, to the lower left of the heatsink. Pin order from left to right: **VCC, GND, RX, TX**.
+Open the case. To the lower left of the heatsink you'll find a small 4-hole header: **J1050**. From left to right the pins are **VCC, GND, RX, TX**.
 
-Connect the adapter: **GND–GND, adapter TX → router RX, adapter RX → router TX**. **Do not connect VCC (3.3 V).**
+![Archer C5v serial header pinout (J1050)](openwrt-archer-c5v/docs/images/uart-pinout.webp)
 
-![UART pinout (J1050)](openwrt-archer-c5v/docs/images/uart-pinout.webp)
+The wiring is crossed: the adapter's **TX** goes to the router's **RX**, and the adapter's **RX** goes to the router's **TX**. Connect **GND** to **GND**.
 
-On the PC:
+**Do not connect VCC (3.3 V).** The router runs from its own power supply; feeding power from the serial adapter is unnecessary and can damage the board.
+
+Open a serial terminal on the computer. The adapter usually shows up as `/dev/ttyUSB0`:
 ```sh
 sudo apt install picocom lrzsz
 picocom -b 115200 --send-cmd "sx -vv -b" /dev/ttyUSB0
 ```
 
-**2. Prepare the USB stick**
+> 💡 If you see garbage like `ÿÿÿ` on the screen, the GND wire isn't making good contact. It happened to us too; pushing the wire in firmly fixes it.
 
-Copy these files from Releases to the USB stick:
-- `archer-c5v-usb-rootfs-v2.tar.gz`
-- `archer-c5v-usb-rootfs-v2.tar.gz.sha256`
+#### 2. Prepare the USB stick
+
+Copy these files from the Releases page to the USB stick:
+- `archer-c5v-usb-rootfs-v2.tar.gz` and `archer-c5v-usb-rootfs-v2.tar.gz.sha256`
 - `boot-openwrt-from-usb-v2.sh`
-- `c5v-install-kernel.bin`
-- `c5v-install-ubi.bin`
-- `c5v-install.sha256`
+- `c5v-install-kernel.bin`, `c5v-install-ubi.bin` and `c5v-install.sha256`
 - `nand-install.sh`
 
-Plug the stick into the router.
+Leave `archer-c5v-installer-initramfs.bin` on the computer; you'll send it over the serial cable in a moment. Plug the stick into the router's USB port.
 
-**3. Start the installer**
+#### 3. Send the small installer
 
-Power on the router and press a key right away. You should see `bldr>`.
+Power on the router and press a key right away. Booting stops and you'll see the `bldr>` prompt. This is the router's own boot loader.
+
+Tell the router a file is coming over the serial cable:
 ```
 bldr> xmdm 80020000 454bc4
 ```
-In picocom press `Ctrl-A`, then `Ctrl-S`, and send `archer-c5v-installer-initramfs.bin`. This takes about 8 minutes. Then:
+Now press `Ctrl-A`, then `Ctrl-S` in picocom and pick `archer-c5v-installer-initramfs.bin`. The transfer takes about 8 minutes; don't touch the cables while it runs. When it's done, start what you just sent:
 ```
 bldr> jump 80020000
 ```
+<sub>`454bc4` is the size of the file being sent, in hex. If you send a file you built yourself, compute it with `printf '%x\n' $(stat -c%s file.bin)`.</sub>
 
-**4. Start OpenWrt from USB**
+#### 4. Start OpenWrt from the USB stick
 
-At the `~ #` prompt, type these lines **one at a time**:
+After a few seconds you'll see a `~ #` prompt. Type the lines below **one at a time**, pressing Enter after each:
 ```
 usb-scan
 mkdir -p /mnt/usb
@@ -234,52 +268,66 @@ mount -o ro /dev/sda1 /mnt/usb
 /bin/busybox cp /mnt/usb/boot-openwrt-from-usb-v2.sh /boot-openwrt-from-usb-v2.sh
 . /boot-openwrt-from-usb-v2.sh
 ```
-Do not type `exit` here, or the device reboots.
+The last line starts OpenWrt from the USB stick. Don't type `exit` here; if you do, the router reboots and you have to go back to step 3.
 
-**5. Write to NAND**
+#### 5. Write OpenWrt to the router
 
-OpenWrt starts after a few seconds. Press Enter on the serial console and run:
+This is where the real work happens. Once OpenWrt is up, press Enter on the serial console and run:
 ```
 mkdir -p /mnt/usb && mount /dev/sda1 /mnt/usb
 sh /mnt/usb/nand-install.sh /mnt/usb
 ```
-The script checks the files, writes them, then reads them back and verifies them. It must end with **`INSTALL-OK`**. If it prints anything else, do not reboot, and save the output.
+The script first checks that the files are intact, then writes them, and finally reads everything back and compares it. If all went well, it ends with **`INSTALL-OK`**.
 
-**6. Reboot**
+If you see anything else, don't reboot. Copy the output and open an [issue](../../issues), and we'll look at it together.
+
+#### 6. Reboot, and you're done!
+
 ```
 reboot
 ```
-The device now boots OpenWrt. Connect the PC to a LAN port and open `http://192.168.1.1`. The user is `root`; set a password first under **System → Administration**. You no longer need the serial cable.
+The router now boots OpenWrt. Plug your computer into a LAN port and open `http://192.168.1.1` in a browser. The user name is `root` and there is no password yet. First thing, set one under **System → Administration**.
 
-### Later upgrades
+You can unplug the serial cable and close the case.
 
-Upload the `...-squashfs-sysupgrade.bin` file under **System → Backup / Flash Firmware**.
+### Upgrades
 
-### WAN
+New releases don't need the serial cable. Download `...-squashfs-sysupgrade.bin` from Releases and upload it under **System → Backup / Flash Firmware**. Your settings and your phone file are kept.
 
-The WAN port uses a provider-specific VLAN: `eth0.35` for Türk Telekom based lines, `eth0.2` for Superonline (**Network → Interfaces → wan → Device**).
+### No internet? Check the WAN setting
 
-### Phone setup
+Turkish providers use a VLAN on the WAN side, so if the internet doesn't come up, that's the most likely cause. Under **Network → Interfaces → wan → Device**, pick the one for your line:
+- Türk Telekom lines: `eth0.35`
+- Superonline lines: `eth0.2`
 
-1. Plug the phone into the **PHONE** port.
-2. Under **Services → Phone**, enter the SIP server, username and password, tick **Enabled** and save.
-3. Lift the handset for dial tone. Dial the number, then wait 4 seconds or press `#`.
+### Connecting the phone
 
-The phone chip's init file (`c5v-fxs.bin`) is device-specific and cannot be distributed here. Each user generates it once from their own device's stock firmware: [docs/phone.md](openwrt-archer-c5v/docs/phone.md).
+1. Plug the phone into the router's **PHONE** jack.
+2. On **Services → Phone**, enter the server, user name and password from your SIP provider. Tick **Enabled** and save.
+3. Lift the handset and you'll hear a dial tone. Dial the number, then wait 4 seconds or press `#`.
 
-### Building
+**One thing to know:** a small file starts up the phone chip (`c5v-fxs.bin`). It is specific to each device, and Microchip's license doesn't let us share it here. You only need to create it once, from your own device's stock firmware. Here's how: [docs/phone.md](openwrt-archer-c5v/docs/phone.md).
+
+### Building it yourself
 
 ```sh
 ./scripts/feeds update -a && ./scripts/feeds install -a
 make menuconfig   # EcoNet / EN751221 / TP-Link Archer C5v
 make -j$(nproc)
 ```
-Phone packages: `kmod-c5v-fxs` (driver), `c5v-phone` (baresip module and service), `luci-app-c5v-phone` (web page). Technical details: [docs/fxs-analysis.md](openwrt-archer-c5v/docs/fxs-analysis.md).
+These are the phone packages:
+- `kmod-c5v-fxs`: the driver
+- `c5v-phone`: the baresip module and service
+- `luci-app-c5v-phone`: the settings page
 
-### Credits
+If you're curious about the technical side: [docs/fxs-analysis.md](openwrt-archer-c5v/docs/fxs-analysis.md).
 
-- Original Archer C5v OpenWrt port: Emre Yavuzalp
-- The OpenWrt project and the EcoNet platform developers
+### Thanks
+
+- **Emre Yavuzalp**, who made the first OpenWrt port for the Archer C5v
+- The OpenWrt project and everyone working on the EcoNet platform
 - [baresip](https://github.com/baresip/baresip)
 
-Source files keep their own licenses (OpenWrt: GPL-2.0). Provided as is, without any warranty.
+If you run into a problem or have an idea, feel free to open an [issue](../../issues).
+
+Source files keep their own licenses (OpenWrt: GPL-2.0). This software is provided as is, without any warranty.
