@@ -1,14 +1,18 @@
-# TP-Link Archer C5v — OpenWrt ve çalışan telefon girişi
+# TP-Link Archer C5v için OpenWrt
 
-[Türkçe](#türkçe) · [English](#english)
+**OpenWrt for the TP-Link Archer C5v** · [Türkçe](#türkçe) · [English](#english)
 
 ## Türkçe
 
-Archer C5v'nin arkasında **PHONE** yazan bir telefon girişi var. OpenWrt'de bu girişin bir sürücüsü yoktu; router'a OpenWrt kuran kişi telefonundan vazgeçmek zorunda kalıyordu. Bu projede o eksiği kapattık.
+Bu depo, TP-Link Archer C5v'ye OpenWrt'yi kalıcı olarak kurmanız ve router'ı her gün gönül rahatlığıyla kullanmanız için hazırlandı. Emre Yavuzalp'in Archer C5v için hazırladığı ilk OpenWrt portundan yola çıktık. Eksik kalan parçaları tamamladık ve kurulumu herkesin adım adım takip edebileceği hale getirdik.
 
-Router'a OpenWrt'yi kalıcı olarak kuruyorsunuz, evdeki sıradan telefonunuzu PHONE girişine takıyorsunuz ve SIP hesabınızı giriyorsunuz. Telefon eskisi gibi çalışıyor: ahizeyi kaldırınca çevir sesi geliyor, arandığınızda çalıyor, arayanın numarası ekranda görünüyor.
+**Bu projede neler yaptık?**
 
-Wi-Fi'nin iki bandı, kablolu ağ ve web arayüzünden güncelleme de çalışıyor. Yani router'ı evde her gün kullanabilirsiniz.
+- **Anlaşılır ve güvenli bir kurulum.** Bir seri kablo ve bir USB bellekle OpenWrt'yi router'ın kendi hafızasına (NAND) kalıcı olarak kuruyorsunuz. Kurulum betiği yazdığı her şeyi geri okuyup doğruluyor; bootloader'a ve Wi-Fi kalibrasyonuna dokunmuyor. İlk kurulumdan sonra güncellemeler web arayüzünden yapılıyor.
+- **2,4 GHz Wi-Fi düzeltmesi.** Router yeniden başlatıldığında 2,4 GHz Wi-Fi kayboluyor, ancak fişi çekip takınca geri geliyordu. Sebebini bulduk ve sürücüde düzelttik; artık her açılışta geliyor.
+- **Telefon girişi.** Router'ın arkasındaki **PHONE** girişi OpenWrt'de hiç çalışmıyordu. Sürücüsünü yazdık. Artık evdeki sıradan telefonunuzu bu girişe takıp SIP hesabınızla kullanabiliyorsunuz: çevir sesi, zil, konuşma ve ekranda arayanın numarası.
+
+Kısacası Archer C5v, OpenWrt ile evin ana router'ı olarak kullanılmaya hazır.
 
 ### Neler çalışıyor?
 
@@ -18,7 +22,7 @@ Wi-Fi'nin iki bandı, kablolu ağ ve web arayüzünden güncelleme de çalışı
 | Güncelleme | ✅ Web arayüzünden, seri kablo gerekmeden |
 | Kablolu ağ (LAN / WAN) | ✅ |
 | 5 GHz Wi-Fi | ✅ Aynı anda hem yayın yapar hem başka bir ağa bağlanabilir |
-| 2,4 GHz Wi-Fi | ✅ |
+| 2,4 GHz Wi-Fi | ✅ Yeniden başlatmadan sonra da geliyor (bu projede düzeltildi) |
 | Telefon: çevir sesi, tuşla arama, zil, konuşma | ✅ |
 | Arayanın numarası ve saat telefon ekranında | ✅ Gigaset A270H ile denendi |
 | Telefon ayar sayfası | ✅ LuCI → Hizmetler → Telefon (Türkçe ve İngilizce) |
@@ -41,6 +45,16 @@ Wi-Fi'nin iki bandı, kablolu ağ ve web arayüzünden güncelleme de çalışı
 ### Kurulum
 
 İlk kurulumu router'ın kartındaki seri port üzerinden yapıyoruz. Gözünüzü korkutmasın: adımlar belli, toplamda yarım saat kadar sürüyor ve bunun çoğu beklemekle geçiyor. Bir kez kurduktan sonra seri kabloya bir daha ihtiyacınız kalmıyor; sonraki güncellemeler web arayüzünden yapılıyor.
+
+**Kısaca ne yapacağız?**
+1. Kasayı açıp seri kabloyu bağlayacağız.
+2. Kurulum dosyalarını USB belleğe kopyalayıp belleği router'a takacağız.
+3. Seri kablodan router'a küçük bir kurulum sistemi göndereceğiz (yaklaşık 8 dakika).
+4. Bu sistem USB bellekteki OpenWrt'yi açacak.
+5. Tek komutla OpenWrt router'a yazılacak ve doğrulanacak.
+6. Router'ı yeniden başlatacağız. Hepsi bu.
+
+Aşağıda her adımı ayrıntılı anlattık.
 
 > ⚠️ **Başlamadan önce:** Kurulum router'daki stok yazılımı siler. Bootloader'a, Wi-Fi kalibrasyonuna ve cihaz ayar bölümlerine dokunmuyoruz, yani Wi-Fi ayarları yerinde kalıyor. Yine de kasayı açıp karta bağlanıyorsunuz; sorumluluk sizde. Stok yazılıma geri dönme ihtimaliniz varsa önce yedek alın: [docs/backup.md](openwrt-archer-c5v/docs/backup.md) (ileri seviye).
 
@@ -170,11 +184,15 @@ Kaynak dosyalar kendi lisanslarını korur (OpenWrt: GPL-2.0). Yazılım olduğu
 
 ## English
 
-The Archer C5v has a phone jack on the back, labeled **PHONE**. OpenWrt had no driver for it, so anyone who put OpenWrt on this router had to give up their phone. This project fixes that.
+This repository helps you install OpenWrt permanently on the TP-Link Archer C5v and use it every day without worries. We started from Emre Yavuzalp's first OpenWrt port for the Archer C5v, filled in the missing pieces, and turned the install into a guide anyone can follow step by step.
 
-You install OpenWrt on the router permanently, plug your ordinary home phone into the PHONE jack and enter your SIP account. The phone then works the way it always did: you get a dial tone when you lift the handset, it rings when someone calls, and the caller's number shows on its display.
+**What we did**
 
-Both Wi-Fi bands, wired networking and upgrades from the web interface work too, so the router is ready for everyday use at home.
+- **A clear and safe install.** With a serial cable and a USB stick you install OpenWrt permanently to the router's own flash (NAND). The install script reads back and verifies everything it writes, and leaves the bootloader and the Wi-Fi calibration alone. After the first install, upgrades go through the web interface.
+- **A fix for 2.4 GHz Wi-Fi.** After a reboot the 2.4 GHz Wi-Fi used to disappear and only came back after unplugging the router. We found the cause and fixed it in the driver; now it comes up on every boot.
+- **The phone jack.** The **PHONE** jack on the back did nothing under OpenWrt. We wrote a driver for it. You can now plug in your ordinary home phone and use it with a SIP account: dial tone, ringing, talking, and the caller's number on the display.
+
+In short, with OpenWrt the Archer C5v is ready to be your main home router.
 
 ### What works
 
@@ -184,7 +202,7 @@ Both Wi-Fi bands, wired networking and upgrades from the web interface work too,
 | Upgrades | ✅ From the web interface, no serial cable needed |
 | Wired network (LAN / WAN) | ✅ |
 | 5 GHz Wi-Fi | ✅ Can run an access point and join another network at the same time |
-| 2.4 GHz Wi-Fi | ✅ |
+| 2.4 GHz Wi-Fi | ✅ Also comes back after a reboot (fixed in this project) |
 | Phone: dial tone, keypad dialing, ringing, talking | ✅ |
 | Caller's number and time on the phone's display | ✅ Tested with a Gigaset A270H |
 | Phone settings page | ✅ LuCI → Services → Phone (English and Turkish) |
@@ -207,6 +225,16 @@ Both Wi-Fi bands, wired networking and upgrades from the web interface work too,
 ### Installation
 
 The first install goes through the serial port on the router's board. Don't let that put you off: the steps are clear, the whole thing takes about half an hour, and most of that is waiting. Once it's done you won't need the serial cable again, because later upgrades go through the web interface.
+
+**The short version**
+1. Open the case and connect the serial cable.
+2. Copy the install files to a USB stick and plug it into the router.
+3. Send a small installer to the router over the serial cable (about 8 minutes).
+4. The installer starts OpenWrt from the USB stick.
+5. One command writes OpenWrt to the router and verifies it.
+6. Reboot. That's it.
+
+Each step is explained in detail below.
 
 > ⚠️ **Before you start:** This erases the router's stock firmware. The bootloader, the Wi-Fi calibration and the device config areas are left alone, so your Wi-Fi calibration stays in place. You are still opening the case and connecting to the board, so you do this at your own risk. If you might want to go back to the stock firmware, make a backup first: [docs/backup.md](openwrt-archer-c5v/docs/backup.md) (advanced).
 
