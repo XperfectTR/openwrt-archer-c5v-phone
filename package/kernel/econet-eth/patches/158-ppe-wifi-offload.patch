@@ -1,0 +1,345 @@
+From: Mehmet UGURLU <mehmetugurlu@xperfecttr.org>
+Subject: [PATCH] econet-eth: ppe: offload NAT of flows to Wi-Fi clients
+
+The FOE entry can only forward to the wired ports (GDM1), so flows to a
+Wi-Fi client were left completely on the software path. Bind them with
+the CPU as egress instead, like the vendor hw_nat "ExtIf" path: the
+engine does the NAT and the L2 rewrite and the packet arrives with crsn
+HIT_BIND_FORCE_CPU. Look the flow up by its rewritten tuple and hand the
+frame straight to the Wi-Fi netdev, skipping GRO, the bridge, netfilter
+and the software flowtable.
+
+Can be turned off at runtime for new flows with the wifi_offload module
+parameter.
+
+---
+--- a/econet_ppe.h	2026-12-09 11:36:57.084195106 +0300
++++ b/econet_ppe.h	2026-12-09 11:38:25.970342724 +0300
+@@ -167,6 +167,10 @@
+ 	EN75_DIAG_REPL_REJ_ODEV,
+ 	EN75_DIAG_REPL_REJ_MAC,
+ 	EN75_DIAG_REPL_REJ_PORTS,
++	EN75_DIAG_REPL_WIFI,
++	EN75_DIAG_RXB_OK,
++	EN75_DIAG_RXB_NOENT,
++	EN75_DIAG_RXB_DOWN,
+ 	EN75_DIAG_COUNT,
+ };
+ extern u32 en75_diag[EN75_DIAG_COUNT];
+@@ -194,6 +198,9 @@
+ 	/* tuple -> en75_flow_entry map, drives the RX-hint commit. */
+ 	struct rhashtable	tuple_table;
+ 	bool			tuple_table_ready;
++	/* egress (post-NAT) tuple -> entry, for flows bound to the CPU and
++	 * delivered to a Wi-Fi netdev by en75_ppe_offload_rx_bound(). */
++	struct rhashtable	out_table;
+ };
+ 
+ /**
+@@ -259,4 +266,15 @@
+ void en75_ppe_offload_rx_commit(struct en75_ppe *ppe, struct sk_buff *skb,
+ 				u32 hw_slot);
+ 
++/**
++ * en75_ppe_offload_rx_bound() - deliver a packet of a flow bound to the CPU.
++ * @skb: received packet (crsn HIT_BIND_FORCE_CPU), data at the MAC header.
++ *
++ * Flows whose output is a Wi-Fi netdev are bound with the CPU as egress: the
++ * engine does the NAT and the L2 rewrite, and the packet is handed straight
++ * to the Wi-Fi netdev here, skipping the whole receive/forward path.
++ * Returns true if the skb was consumed.
++ */
++bool en75_ppe_offload_rx_bound(struct en75_ppe *ppe, struct sk_buff *skb);
++
+ #endif /* ECONET_PPE_H */
+--- a/econet_ppe_offload.c	2026-12-09 11:36:57.090181365 +0300
++++ b/econet_ppe_offload.c	2026-12-09 11:38:25.972011999 +0300
+@@ -30,7 +30,9 @@
+ #include <linux/ip.h>
+ #include <linux/ipv6.h>
+ #include <linux/if_vlan.h>
++#include <linux/moduleparam.h>
+ #include <linux/mutex.h>
++#include <linux/netdevice.h>
+ #include <linux/rhashtable.h>
+ #include <linux/seq_file.h>
+ #include <linux/skbuff.h>
+@@ -92,10 +94,21 @@
+ 	EN75_FLOW_DEAD,		/* torn down; awaiting RCU free */
+ };
+ 
++/* Bind flows towards a Wi-Fi netdev too (egress CPU, see rx_bound). Only
++ * affects flows offered after a change. */
++static bool wifi_offload = true;
++module_param(wifi_offload, bool, 0644);
++MODULE_PARM_DESC(wifi_offload, "Offload NAT of flows to Wi-Fi clients to the PPE");
++
+ struct en75_flow_entry {
+ 	struct rhash_head node;		/* keyed by cookie */
+ 	struct rhash_head tuple_node;	/* keyed by tuple */
++	struct rhash_head out_node;	/* keyed by out_tuple (Wi-Fi only) */
+ 	struct rcu_head rcu;
++	/* Wi-Fi egress: the netdev the engine's CPU-bound packets go to. */
++	struct net_device *odev;
++	netdevice_tracker odev_tracker;
++	struct en75_flow_tuple out_tuple;
+ 	unsigned long cookie;
+ 	struct en75_flow_tuple tuple;
+ 	struct en75_foe_entry foe;	/* prebuilt; committed lazily by RX */
+@@ -118,6 +131,23 @@
+ 	.automatic_shrinking = true,
+ };
+ 
++static const struct rhashtable_params en75_out_ht_params = {
++	.head_offset = offsetof(struct en75_flow_entry, out_node),
++	.key_offset = offsetof(struct en75_flow_entry, out_tuple),
++	.key_len = sizeof(struct en75_flow_tuple),
++	.automatic_shrinking = true,
++};
++
++static void en75_flow_entry_free_rcu(struct rcu_head *head)
++{
++	struct en75_flow_entry *entry =
++		container_of(head, struct en75_flow_entry, rcu);
++
++	if (entry->odev)
++		netdev_put(entry->odev, &entry->odev_tracker);
++	kfree(entry);
++}
++
+ static void
+ en75_flow_tuple_from_data(struct en75_flow_tuple *t, u16 addr_type,
+ 			  u8 l4proto, const struct en75_flow_data *data)
+@@ -310,8 +340,9 @@
+ 	int offload_type = 0;
+ 	u16 addr_type = 0;
+ 	u8 l4proto = 0;
+-	struct en75_flow_tuple keytuple;
++	struct en75_flow_tuple keytuple, outtuple;
+ 	struct net_device *odev = NULL;
++	bool to_wifi = false;
+ 	int err = 0;
+ 	int i;
+ 
+@@ -409,7 +440,16 @@
+ 	 * the wired ports and black-hole the flow. This is what broke
+ 	 * Wi-Fi clients' download while wired stayed at line rate.
+ 	 */
+-	if (!odev || odev != ppe->ndev) {
++	/* A flow towards a Wi-Fi netdev is bound with the CPU as egress
++	 * instead: the engine still does the NAT and the L2 rewrite, and
++	 * en75_ppe_offload_rx_bound() hands the finished frame to the Wi-Fi
++	 * netdev, so it never reaches the wired ports. Only plain Ethernet
++	 * (no VLAN/PPPoE push) makes sense towards Wi-Fi.
++	 */
++	if (odev && odev != ppe->ndev && odev->ieee80211_ptr &&
++	    READ_ONCE(wifi_offload) && !data.vlan.num && !data.pppoe.num) {
++		to_wifi = true;
++	} else if (!odev || odev != ppe->ndev) {
+ 		en75_diag[EN75_DIAG_REPL_REJ_ODEV]++;
+ 		return -EOPNOTSUPP;
+ 	}
+@@ -431,7 +471,8 @@
+ 	 * switch which physical port to use, so a single GDM serves LAN+WAN.
+ 	 * The bound flow is now forwarded entirely in hardware (no CPU). */
+ 	err = en75_foe_entry_prepare(&foe, offload_type, l4proto,
+-				     EN75_PPE_PSE_GDM1_PORT,
++				     to_wifi ? EN75_PPE_PSE_CPU_PORT :
++					       EN75_PPE_PSE_GDM1_PORT,
+ 				     data.eth.h_source, data.eth.h_dest);
+ 	if (err)
+ 		return err;
+@@ -506,6 +547,9 @@
+ 			return err;
+ 	}
+ 
++	/* The tuple the CPU-bound packets carry once the engine rewrote them. */
++	en75_flow_tuple_from_data(&outtuple, addr_type, l4proto, &data);
++
+ 	for (i = 0; i < data.vlan.num; i++)
+ 		en75_foe_entry_set_vlan(&foe, data.vlan.vlans[i].id);
+ 
+@@ -524,6 +568,7 @@
+ 
+ 	entry->cookie = f->cookie;
+ 	entry->tuple = keytuple;
++	entry->out_tuple = outtuple;
+ 	entry->foe = foe;
+ 	entry->hash = ~0u;
+ 	entry->state = EN75_FLOW_PENDING;
+@@ -547,15 +592,38 @@
+ 		return err;
+ 	}
+ 
++	if (to_wifi) {
++		err = rhashtable_lookup_insert_fast(&ppe->out_table,
++						    &entry->out_node,
++						    en75_out_ht_params);
++		if (err < 0) {
++			rhashtable_remove_fast(&ppe->flow_table, &entry->node,
++					       en75_flow_ht_params);
++			kfree(entry);
++			return err;
++		}
++		entry->odev = odev;
++		netdev_hold(odev, &entry->odev_tracker, GFP_KERNEL);
++	}
++
+ 	err = rhashtable_insert_fast(&ppe->tuple_table, &entry->tuple_node,
+ 				     en75_tuple_ht_params);
+ 	if (err < 0) {
++		if (to_wifi)
++			rhashtable_remove_fast(&ppe->out_table,
++					       &entry->out_node,
++					       en75_out_ht_params);
+ 		rhashtable_remove_fast(&ppe->flow_table, &entry->node,
+ 				       en75_flow_ht_params);
++		if (entry->odev)
++			netdev_put(entry->odev, &entry->odev_tracker);
+ 		kfree(entry);
+ 		return err;
+ 	}
+ 
++	if (to_wifi)
++		en75_diag[EN75_DIAG_REPL_WIFI]++;
++
+ 	en75_diag[keytuple.is_v6 ? EN75_DIAG_REPL_OK6 : EN75_DIAG_REPL_OK4]++;
+ 
+ 	return 0;
+@@ -574,6 +642,9 @@
+ 
+ 	rhashtable_remove_fast(&ppe->tuple_table, &entry->tuple_node,
+ 			       en75_tuple_ht_params);
++	if (entry->odev)
++		rhashtable_remove_fast(&ppe->out_table, &entry->out_node,
++				       en75_out_ht_params);
+ 	rhashtable_remove_fast(&ppe->flow_table, &entry->node,
+ 			       en75_flow_ht_params);
+ 
+@@ -586,7 +657,7 @@
+ 	entry->state = EN75_FLOW_DEAD;
+ 	spin_unlock_irqrestore(&ppe->foe_lock, flags);
+ 
+-	kfree_rcu(entry, rcu);
++	call_rcu(&entry->rcu, en75_flow_entry_free_rcu);
+ 
+ 	return 0;
+ }
+@@ -812,6 +883,51 @@
+ 	rcu_read_unlock();
+ }
+ 
++bool en75_ppe_offload_rx_bound(struct en75_ppe *ppe, struct sk_buff *skb)
++{
++	struct en75_flow_entry *entry;
++	struct en75_flow_tuple key;
++	struct net_device *dev;
++
++	if (IS_ERR_OR_NULL(ppe) || !ppe->tuple_table_ready)
++		return false;
++
++	en75_flow_tuple_from_skb(&key, skb);
++	if (!key.l4proto)
++		return false;
++
++	rcu_read_lock();
++	entry = rhashtable_lookup(&ppe->out_table, &key, en75_out_ht_params);
++	if (!entry || READ_ONCE(entry->state) != EN75_FLOW_COMMITTED) {
++		rcu_read_unlock();
++		en75_diag[EN75_DIAG_RXB_NOENT]++;
++		return false;
++	}
++
++	dev = entry->odev;
++	/* Rewritten by the engine for a Wi-Fi client: nothing else on this
++	 * host could use the frame, so drop it if it cannot be sent. */
++	if (unlikely(!netif_running(dev) ||
++		     ((struct ethhdr *)skb->data)->h_proto == htons(ETH_P_8021Q))) {
++		rcu_read_unlock();
++		en75_diag[EN75_DIAG_RXB_DOWN]++;
++		kfree_skb(skb);
++		return true;
++	}
++
++	skb->dev = dev;
++	skb_reset_mac_header(skb);
++	skb->protocol = eth_hdr(skb)->h_proto;
++	skb_set_network_header(skb, ETH_HLEN);
++	/* The engine already fixed the IP and L4 checksums. */
++	skb->ip_summed = CHECKSUM_NONE;
++	en75_diag[EN75_DIAG_RXB_OK]++;
++	dev_queue_xmit(skb);
++	rcu_read_unlock();
++
++	return true;
++}
++
+ static DEFINE_MUTEX(en75_flow_offload_mutex);
+ 
+ int en75_ppe_offload_cmd(struct en75_ppe *ppe, struct flow_cls_offload *cls)
+@@ -985,6 +1101,10 @@
+ 	[EN75_DIAG_REPL_REJ_ODEV] = "repl_rej_odev",
+ 	[EN75_DIAG_REPL_REJ_MAC]  = "repl_rej_mac",
+ 	[EN75_DIAG_REPL_REJ_PORTS] = "repl_rej_ports",
++	[EN75_DIAG_REPL_WIFI]	  = "repl_wifi",
++	[EN75_DIAG_RXB_OK]	  = "rxb_wifi_ok",
++	[EN75_DIAG_RXB_NOENT]	  = "rxb_noentry",
++	[EN75_DIAG_RXB_DOWN]	  = "rxb_dropped",
+ };
+ 
+ static int en75_diag_show(struct seq_file *m, void *v)
+@@ -1017,8 +1137,16 @@
+ 		return err;
+ 	}
+ 
++	err = rhashtable_init(&ppe->out_table, &en75_out_ht_params);
++	if (err) {
++		rhashtable_destroy(&ppe->tuple_table);
++		rhashtable_destroy(&ppe->flow_table);
++		return err;
++	}
++
+ 	err = flow_indr_dev_register(en75_setup_indr_cb, ppe);
+ 	if (err) {
++		rhashtable_destroy(&ppe->out_table);
+ 		rhashtable_destroy(&ppe->tuple_table);
+ 		rhashtable_destroy(&ppe->flow_table);
+ 		return err;
+@@ -1035,7 +1163,11 @@
+ 
+ static void en75_flow_free_cb(void *ptr, void *arg)
+ {
+-	kfree(ptr);
++	struct en75_flow_entry *entry = ptr;
++
++	if (entry->odev)
++		netdev_put(entry->odev, &entry->odev_tracker);
++	kfree(entry);
+ }
+ 
+ void en75_ppe_offload_deinit(struct en75_ppe *ppe)
+@@ -1052,5 +1184,6 @@
+ 	 * the cookie table is being torn down and the entries freed.
+ 	 */
+ 	rhashtable_destroy(&ppe->tuple_table);
++	rhashtable_destroy(&ppe->out_table);
+ 	rhashtable_free_and_destroy(&ppe->flow_table, en75_flow_free_cb, NULL);
+ }
+--- a/econet_qdma.c	2026-12-09 11:36:57.093739989 +0300
++++ b/econet_qdma.c	2026-12-09 11:38:25.972547146 +0300
+@@ -216,10 +216,13 @@
+ 	case 0x0f:	/* HIT_UNBIND_RATE_REACHED: the engine wants this flow bound. */
+ 		en75_ppe_offload_rx_commit(en75_eth_ppe(q->qdma->eth), skb, hash);
+ 		break;
+-	case 0x16: {	/* HIT_BIND_FORCE_CPU: a bound entry was hit. Log once
+-			 * so the offload path can be confirmed on hardware. */
++	case 0x16: {	/* HIT_BIND_FORCE_CPU: a bound entry with the CPU as
++			 * egress was hit, i.e. a flow to a Wi-Fi client. */
+ 		static bool en75_ppe_hit_logged;
+ 
++		if (en75_ppe_offload_rx_bound(en75_eth_ppe(q->qdma->eth), skb))
++			return;
++
+ 		if (!READ_ONCE(en75_ppe_hit_logged)) {
+ 			WRITE_ONCE(en75_ppe_hit_logged, true);
+ 			pr_info("econet-eth: PPE offload first bound-flow hit at slot %u\n",
