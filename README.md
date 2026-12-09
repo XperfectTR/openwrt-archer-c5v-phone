@@ -75,11 +75,17 @@ Bağlantı çapraz yapılır: adaptörün **TX**'i router'ın **RX**'ine, adapt�
 
 **VCC'yi (3,3 V) bağlamayın.** Router kendi adaptöründen beslenir; seri adaptörden ayrıca güç vermek gereksizdir ve karta zarar verebilir.
 
-Bilgisayarda seri terminali açın. Adaptör genelde `/dev/ttyUSB0` olarak görünür:
+Releases sayfasından indirdiğiniz dosyaların hepsini aynı klasörde tutun, örneğin **İndirilenler** klasöründe. Sonra bilgisayarda bir **Terminal** penceresi açın ve şu satırları tek tek yazın:
 ```sh
 sudo apt install picocom lrzsz
-picocom -b 115200 --send-cmd "sx -vv -b" /dev/ttyUSB0
+cd ~/İndirilenler
+sudo picocom -b 115200 --send-cmd "sx -vv -b" /dev/ttyUSB0
 ```
+- İlk satır gereken iki programı kurar; bir kez yapmanız yeterli.
+- İkinci satır, dosyaların durduğu klasöre geçer. Sisteminiz İngilizceyse klasörün adı `~/Downloads` olur. Bu önemli: 3. adımda dosyayı gönderirken picocom onu bu klasörde arayacak.
+- Üçüncü satır seri terminali açar. Adaptör genelde `/dev/ttyUSB0` olarak görünür. `Terminal ready` yazısını görünce hazırsınız. Bu pencereyi kurulum bitene kadar kapatmayın.
+
+picocom'dan çıkmak isterseniz `Ctrl-A`, ardından `Ctrl-X` tuşlarına basın.
 
 > 💡 Ekranda `ÿÿÿ` gibi anlamsız karakterler görüyorsanız GND kablosu tam oturmamıştır. Bizim de başımıza geldi; kabloyu sıkıca takınca düzelir.
 
@@ -95,16 +101,41 @@ Releases sayfasından şu dosyaları USB belleğe kopyalayın:
 
 #### 3. Küçük kurulum sistemini gönderin
 
-Router'ı açın ve hemen klavyeden bir tuşa basın. Açılış durur ve ekranda `bldr>` yazısını görürsünüz. Bu, router'ın kendi açılış yazılımı (bootloader).
+Bu adımda `archer-c5v-installer-initramfs.bin` dosyasını seri kablo üzerinden router'a göndereceğiz. Her şeyi picocom penceresinde yapıyoruz.
 
-Router'a seri kablodan bir dosya geleceğini söyleyelim:
+**a) Açılışı durdurun.** Router'ın gücünü açın. Ekranda yazılar akmaya başlar başlamaz klavyede bir tuşa, örneğin Enter'a basın. Açılış durur ve ekranda `bldr>` yazısını görürsünüz. Bu, router'ın kendi açılış yazılımı (bootloader). Yetişemezseniz router'ı kapatıp açın ve yeniden deneyin.
+
+**b) Router'a dosya geleceğini söyleyin.** Şunu yazıp Enter'a basın:
 ```
 bldr> xmdm 80020000 454bc4
 ```
-Şimdi picocom'da önce `Ctrl-A`, sonra `Ctrl-S` tuşlarına basın ve `archer-c5v-installer-initramfs.bin` dosyasını seçin. Aktarım 8 dakika kadar sürer; bu sırada kablolara dokunmayın. Bitince gönderdiğimiz sistemi başlatın:
+Baştaki `bldr>` kısmını siz yazmayın; o, router'ın ekrana koyduğu işaret. Siz yalnızca `xmdm 80020000 454bc4` yazıyorsunuz. Router artık dosyayı bekliyor. Hemen c adımına geçin.
+
+**c) Dosyayı gönderin.**
+1. **Ctrl** tuşunu basılı tutun, **A** tuşuna basın, sonra ikisini de bırakın. Ekranda hiçbir şey değişmez; bu normal.
+2. Yine **Ctrl**'yi basılı tutun ve bu kez **S** tuşuna basın. Pencerenin en altında şu soru çıkar:
+   ```
+   *** file:
+   ```
+   picocom size hangi dosyayı göndereceğinizi soruyor.
+3. Dosyanın adını yazın ve Enter'a basın:
+   ```
+   *** file: archer-c5v-installer-initramfs.bin
+   ```
+   picocom'u 1. adımda dosyaların olduğu klasörde açtığımız için yalnızca adını yazmak yeterli. Adın ilk birkaç harfini yazıp Tab'a basarsanız gerisi genelde kendiliğinden tamamlanır.
+
+**d) Bekleyin.** Gönderim başlar ve ekranda gönderilen miktar yavaş yavaş artar. Yaklaşık 8 dakika sürer. Bu sırada kablolara dokunmayın ve bilgisayarın uykuya geçmesine izin vermeyin. Bitince `Transfer complete` ve `*** exit status: 0 ***` yazılarını görürsünüz. Enter'a basınca `bldr>` geri gelir.
+
+**e) Gönderdiğimiz sistemi başlatın:**
 ```
 bldr> jump 80020000
 ```
+
+> 💡 Bir şey ters giderse:
+> - **`*** file:` sorusu çıkmıyor:** Önce `Ctrl-A`'ya, sonra `Ctrl-S`'ye bastığınızdan emin olun.
+> - **Dosya bulunamadı diyor:** picocom'u dosyaların olduğu klasörde açmamışsınız. Dosyanın tam yolunu yazın, örneğin `/home/kullaniciadi/İndirilenler/archer-c5v-installer-initramfs.bin`.
+> - **Gönderim yarıda kaldı ya da `exit status` 0 değil:** Router'ı kapatıp açın ve a adımından yeniden başlayın. Router'a bir zararı olmaz.
+
 <sub>`454bc4`, gönderilen dosyanın boyutudur (onaltılık). Kendi derlediğiniz bir dosyayı gönderecekseniz bu sayıyı `printf '%x\n' $(stat -c%s dosya.bin)` ile hesaplayın.</sub>
 
 #### 4. USB bellekteki OpenWrt'yi açın
@@ -256,11 +287,17 @@ The wiring is crossed: the adapter's **TX** goes to the router's **RX**, and the
 
 **Do not connect VCC (3.3 V).** The router runs from its own power supply; feeding power from the serial adapter is unnecessary and can damage the board.
 
-Open a serial terminal on the computer. The adapter usually shows up as `/dev/ttyUSB0`:
+Keep all the files you downloaded from the Releases page in one folder, for example **Downloads**. Then open a **Terminal** window on the computer and type these lines one at a time:
 ```sh
 sudo apt install picocom lrzsz
-picocom -b 115200 --send-cmd "sx -vv -b" /dev/ttyUSB0
+cd ~/Downloads
+sudo picocom -b 115200 --send-cmd "sx -vv -b" /dev/ttyUSB0
 ```
+- The first line installs the two programs you need; you only do it once.
+- The second line moves into the folder with the files. This matters: in step 3 picocom will look for the file to send in this folder.
+- The third line opens the serial terminal. The adapter usually shows up as `/dev/ttyUSB0`. When you see `Terminal ready`, you're set. Keep this window open until the install is done.
+
+To quit picocom, press `Ctrl-A`, then `Ctrl-X`.
 
 > 💡 If you see garbage like `ÿÿÿ` on the screen, the GND wire isn't making good contact. It happened to us too; pushing the wire in firmly fixes it.
 
@@ -276,16 +313,41 @@ Leave `archer-c5v-installer-initramfs.bin` on the computer; you'll send it over 
 
 #### 3. Send the small installer
 
-Power on the router and press a key right away. Booting stops and you'll see the `bldr>` prompt. This is the router's own boot loader.
+In this step you send `archer-c5v-installer-initramfs.bin` to the router over the serial cable. Everything happens in the picocom window.
 
-Tell the router a file is coming over the serial cable:
+**a) Stop the boot.** Power on the router. As soon as text starts scrolling, press a key, for example Enter. Booting stops and you'll see the `bldr>` prompt. This is the router's own boot loader. If you miss it, power the router off and on and try again.
+
+**b) Tell the router a file is coming.** Type this and press Enter:
 ```
 bldr> xmdm 80020000 454bc4
 ```
-Now press `Ctrl-A`, then `Ctrl-S` in picocom and pick `archer-c5v-installer-initramfs.bin`. The transfer takes about 8 minutes; don't touch the cables while it runs. When it's done, start what you just sent:
+Don't type the `bldr>` part yourself; that's the prompt the router prints. You only type `xmdm 80020000 454bc4`. The router is now waiting for the file. Go straight on to step c.
+
+**c) Send the file.**
+1. Hold **Ctrl**, press **A**, then let go of both. Nothing changes on the screen; that's normal.
+2. Hold **Ctrl** again and this time press **S**. This question appears at the bottom of the window:
+   ```
+   *** file:
+   ```
+   picocom is asking which file to send.
+3. Type the file name and press Enter:
+   ```
+   *** file: archer-c5v-installer-initramfs.bin
+   ```
+   Because you started picocom in the folder with the files in step 1, the name alone is enough. Type the first few letters and press Tab, and the rest usually fills in by itself.
+
+**d) Wait.** The transfer starts and the amount sent slowly goes up on the screen. It takes about 8 minutes. Don't touch the cables and don't let the computer go to sleep. When it's done you'll see `Transfer complete` and `*** exit status: 0 ***`. Press Enter and `bldr>` comes back.
+
+**e) Start what you just sent:**
 ```
 bldr> jump 80020000
 ```
+
+> 💡 If something goes wrong:
+> - **The `*** file:` question doesn't appear:** make sure you pressed `Ctrl-A` first, then `Ctrl-S`.
+> - **It says the file isn't found:** picocom wasn't started in the folder with the files. Type the full path, for example `/home/yourname/Downloads/archer-c5v-installer-initramfs.bin`.
+> - **The transfer stopped halfway or `exit status` isn't 0:** power the router off and on and start again from step a. This does no harm to the router.
+
 <sub>`454bc4` is the size of the file being sent, in hex. If you send a file you built yourself, compute it with `printf '%x\n' $(stat -c%s file.bin)`.</sub>
 
 #### 4. Start OpenWrt from the USB stick
