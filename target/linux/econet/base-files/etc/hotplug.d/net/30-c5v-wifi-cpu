@@ -1,0 +1,4 @@
+# Re-apply the Archer C5v Wi-Fi CPU placement when a Wi-Fi interface appears.
+[ "$ACTION" = add ] && [ "$DEVTYPE" = wlan ] || exit 0
+[ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = "tplink,archer-c5v" ] || exit 0
+/etc/init.d/packet_steering reload
