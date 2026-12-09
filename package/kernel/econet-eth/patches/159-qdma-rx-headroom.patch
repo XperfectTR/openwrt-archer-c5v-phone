@@ -1,0 +1,104 @@
+From: Mehmet UGURLU <mehmetugurlu@xperfecttr.org>
+Subject: [PATCH] econet-eth: qdma: headroom and IP alignment for received frames
+
+Received frames were built with no headroom and with the IP header at
+offset 14 of a 4 byte aligned buffer. A frame forwarded to a Wi-Fi
+client then had to be copied by mac80211 into a new buffer to make room
+for the 802.11 header, and every 32-bit load from the IP header trapped
+into the kernel's unaligned access emulation.
+
+Reserve NET_SKB_PAD in front of every frame and let the QDMA write it
+2 bytes further (RX_2B_OFFSET), so the IP header is aligned. The QDMA
+reports the frame length without the 2 bytes.
+
+On an Archer C5v this took 5 GHz downloads from about 190 to about
+400 Mbit/s, and the unaligned access count from hundreds per second
+to zero. The rx_headroom module parameter (0: none, 1: headroom only,
+2: headroom and alignment) is there for comparison.
+---
+--- a/econet_qdma.c	2026-12-09 12:14:31.992764328 +0300
++++ b/econet_qdma.c	2026-12-09 12:45:20.874918142 +0300
+@@ -18,6 +18,31 @@
+ #include "econet_eth.h"
+ #include "econet_ppe.h"
+ 
++/*
++ * Leave room in front of every received frame. A frame forwarded to a
++ * Wi-Fi client gets an 802.11 header pushed in front of it, and without
++ * headroom mac80211 must copy the whole frame to a new buffer first.
++ * The QDMA also writes the frame 2 bytes into the buffer (RX_2B_OFFSET),
++ * so that the IP header behind the 14 byte Ethernet header is 4 byte
++ * aligned: this CPU traps on every unaligned 32-bit load.
++ */
++static int rx_headroom = 2;
++module_param(rx_headroom, int, 0444);
++MODULE_PARM_DESC(rx_headroom,
++		 "0: none, 1: headroom, 2: headroom and IP alignment");
++
++#define EN75_RX_PAD	NET_SKB_PAD
++
++static unsigned int en75_rx_pad(void)
++{
++	return rx_headroom ? EN75_RX_PAD : 0;
++}
++
++static unsigned int en75_rx_ip_align(void)
++{
++	return rx_headroom >= 2 ? NET_IP_ALIGN : 0;
++}
++
+ /* The non-dma part of RX packet descriptor */
+ struct en75_q_rx_ent {
+ 	void				*buf;
+@@ -145,11 +170,13 @@
+ 
+ 		WARN_ON_ONCE(e->dma_addr);
+ 		e->buf = page_address(page) + offset;
+-		e->dma_addr = page_pool_get_dma_addr(page) + offset;
+-		e->dma_len = SKB_WITH_OVERHEAD(q->buf_size);
++		e->dma_addr = page_pool_get_dma_addr(page) + offset +
++			      en75_rx_pad();
++		e->dma_len = SKB_WITH_OVERHEAD(q->buf_size) - en75_rx_pad();
+ 
+ 		WRITE_ONCE(pdesc->info, ((struct desc_info) {
+-			.word = FIELD_PREP(DESC_INFO_PKT_LEN_MASK, e->dma_len)
++			.word = FIELD_PREP(DESC_INFO_PKT_LEN_MASK,
++					   e->dma_len - en75_rx_ip_align())
+ 		}));
+ 		WRITE_ONCE(pdesc->pkt_addr, e->dma_addr);
+ 		for (i = 0; i < ARRAY_SIZE(pdesc->msg.raw); i++)
+@@ -175,8 +202,7 @@
+ 
+ 	memcpy(&desc, &q->desc[cpu_i], sizeof(desc));
+ 
+-	dma_sync_single_for_cpu(q->qdma->dev, e->dma_addr,
+-				SKB_WITH_OVERHEAD(q->buf_size), dir);
++	dma_sync_single_for_cpu(q->qdma->dev, e->dma_addr, e->dma_len, dir);
+ 	
+ 	/* Not needed but a couple of WARN_ON_ONCE() check this later */
+ 	e->dma_addr = 0;
+@@ -185,7 +211,7 @@
+ 	WRITE_ONCE(q->desc[cpu_i].pkt_addr, 0);
+ 
+ 	len = get_desc_info_pkt_len(&desc.info);
+-	if (!len || len > SKB_WITH_OVERHEAD(q->buf_size))
++	if (!len || len > e->dma_len - en75_rx_ip_align())
+ 		goto return_page;
+ 
+ 	if (WARN_ON_ONCE(is_desc_info_nls(&desc.info)))
+@@ -195,6 +221,7 @@
+ 	if (!skb)
+ 		goto return_page;
+ 
++	skb_reserve(skb, en75_rx_pad() + en75_rx_ip_align());
+ 	__skb_put(skb, len);
+ 	skb_mark_for_recycle(skb);
+ 	skb->ip_summed = CHECKSUM_UNNECESSARY;
+@@ -1070,6 +1097,7 @@
+ 	set_qregs_qcfg_check_done(&qcfg, true);
+ 	set_qregs_qcfg_tx_wb_done(&qcfg, true);
+ 	set_qregs_qcfg_burst_size(&qcfg, QREGS_QCFG_BURST_SIZE_128_BYTES);
++	set_qregs_qcfg_rx_2b_offset(&qcfg, rx_headroom >= 2);
+ 	en75_wreg(qcfg, &qdma->regs->qdma_cfg);
+ 
+ 	en75_wreg(0U, &qdma->regs->tx_int_delay);
