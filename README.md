@@ -9,7 +9,7 @@ Bu depo, TP-Link Archer C5v'ye OpenWrt'yi kalıcı olarak kurmanız ve router'ı
 **Bu projede neler yaptık?**
 
 - **Anlaşılır ve güvenli bir kurulum.** Bir seri kablo ve bir USB bellekle OpenWrt'yi router'ın kendi hafızasına (NAND) kalıcı olarak kuruyorsunuz. Kurulum betiği yazdığı her şeyi geri okuyup doğruluyor; bootloader'a ve Wi-Fi kalibrasyonuna dokunmuyor. İlk kurulumdan sonra güncellemeler web arayüzünden yapılıyor.
-- **2,4 GHz Wi-Fi düzeltmesi.** Router yeniden başlatıldığında 2,4 GHz Wi-Fi kayboluyor, ancak fişi çekip takınca geri geliyordu. Sebebini bulduk ve sürücüde düzelttik; artık her açılışta geliyor.
+- **2,4 GHz Wi-Fi düzeltmeleri.** Router yeniden başlatıldığında 2,4 GHz Wi-Fi kayboluyor, ancak fişi çekip takınca geri geliyordu; artık her açılışta geliyor. Ayrıca sürücü, çipin fabrika kalibrasyonunu tanımadığı için yok sayıyordu ve 2,4 GHz çok yavaştı. Bunu da düzelttik; yükleme hızı birkaç Mbit'ten 50 Mbit'in üzerine çıktı.
 - **Telefon girişi.** Router'ın arkasındaki **PHONE** girişi OpenWrt'de hiç çalışmıyordu. Sürücüsünü yazdık. Artık evdeki sıradan telefonunuzu bu girişe takıp SIP hesabınızla kullanabiliyorsunuz: çevir sesi, zil, konuşma ve ekranda arayanın numarası.
 
 Kısacası Archer C5v, OpenWrt ile evin ana router'ı olarak kullanılmaya hazır.
@@ -22,7 +22,7 @@ Kısacası Archer C5v, OpenWrt ile evin ana router'ı olarak kullanılmaya hazı
 | Güncelleme | ✅ Web arayüzünden, seri kablo gerekmeden |
 | Kablolu ağ (LAN / WAN) | ✅ |
 | 5 GHz Wi-Fi | ✅ Aynı anda hem yayın yapar hem başka bir ağa bağlanabilir |
-| 2,4 GHz Wi-Fi | ✅ Yeniden başlatmadan sonra da geliyor (bu projede düzeltildi) |
+| 2,4 GHz Wi-Fi | ✅ Kalibrasyonla tam hızda, yeniden başlatmadan sonra da geliyor (bu projede düzeltildi) |
 | Telefon: çevir sesi, tuşla arama, zil, konuşma | ✅ |
 | Arayanın numarası ve saat telefon ekranında | ✅ Gigaset A270H ile denendi |
 | Telefon ayar sayfası | ✅ LuCI → Hizmetler → Telefon (Türkçe ve İngilizce) |
@@ -37,7 +37,7 @@ Kısacası Archer C5v, OpenWrt ile evin ana router'ı olarak kullanılmaya hazı
 | Depolama | 128 MB SPI-NAND (ESMT F50L1G41LB) |
 | Ethernet | MT7530 Gigabit switch, WAN + LAN |
 | Wi-Fi 5 GHz | MediaTek MT7612E (802.11ac) |
-| Wi-Fi 2,4 GHz | MediaTek MT7603 (802.11n) |
+| Wi-Fi 2,4 GHz | MediaTek MT7592N (802.11n, mt7603 sürücüsü) |
 | USB | 1 adet |
 | Telefon | Microchip Le9642 SLIC, 2 analog telefon girişi (FXS) |
 | Seri port | 3,3 V UART, 115200 8N1 |
@@ -189,7 +189,7 @@ This repository helps you install OpenWrt permanently on the TP-Link Archer C5v 
 **What we did**
 
 - **A clear and safe install.** With a serial cable and a USB stick you install OpenWrt permanently to the router's own flash (NAND). The install script reads back and verifies everything it writes, and leaves the bootloader and the Wi-Fi calibration alone. After the first install, upgrades go through the web interface.
-- **A fix for 2.4 GHz Wi-Fi.** After a reboot the 2.4 GHz Wi-Fi used to disappear and only came back after unplugging the router. We found the cause and fixed it in the driver; now it comes up on every boot.
+- **2.4 GHz Wi-Fi fixes.** After a reboot the 2.4 GHz Wi-Fi used to disappear and only came back after unplugging the router; now it comes up on every boot. The driver also didn't recognize the chip's factory calibration and ignored it, which made 2.4 GHz very slow. That's fixed too: upload went from a few Mbit/s to over 50 Mbit/s.
 - **The phone jack.** The **PHONE** jack on the back did nothing under OpenWrt. We wrote a driver for it. You can now plug in your ordinary home phone and use it with a SIP account: dial tone, ringing, talking, and the caller's number on the display.
 
 In short, with OpenWrt the Archer C5v is ready to be your main home router.
@@ -202,7 +202,7 @@ In short, with OpenWrt the Archer C5v is ready to be your main home router.
 | Upgrades | ✅ From the web interface, no serial cable needed |
 | Wired network (LAN / WAN) | ✅ |
 | 5 GHz Wi-Fi | ✅ Can run an access point and join another network at the same time |
-| 2.4 GHz Wi-Fi | ✅ Also comes back after a reboot (fixed in this project) |
+| 2.4 GHz Wi-Fi | ✅ Full speed with calibration, and comes back after a reboot (fixed in this project) |
 | Phone: dial tone, keypad dialing, ringing, talking | ✅ |
 | Caller's number and time on the phone's display | ✅ Tested with a Gigaset A270H |
 | Phone settings page | ✅ LuCI → Services → Phone (English and Turkish) |
@@ -217,7 +217,7 @@ In short, with OpenWrt the Archer C5v is ready to be your main home router.
 | Storage | 128 MB SPI-NAND (ESMT F50L1G41LB) |
 | Ethernet | MT7530 Gigabit switch, WAN + LAN |
 | Wi-Fi 5 GHz | MediaTek MT7612E (802.11ac) |
-| Wi-Fi 2.4 GHz | MediaTek MT7603 (802.11n) |
+| Wi-Fi 2.4 GHz | MediaTek MT7592N (802.11n, mt7603 driver) |
 | USB | 1 port |
 | Phone | Microchip Le9642 SLIC, 2 analog phone jacks (FXS) |
 | Serial | 3.3 V UART, 115200 8N1 |
