@@ -1,0 +1,32 @@
+From: Mehmet UGURLU <mehmetugurlu@xperfecttr.org>
+Subject: [PATCH] wifi: mt76: mt7603: do not send a BAR on power save changes
+
+When a station enters power save, the frames queued for it in hardware
+are filtered and looped back to the host, then sent again once it wakes
+up. mt7603_sta_ps() still asked for a BAR with the latest queued
+sequence number on every power save change. The receiver then moves its
+reorder window past the frames that are still to be resent and drops
+them as old. Phones that toggle power management several times a second
+(an iPhone here) lose bursts of TCP segments and downloads stall for
+seconds on 2.4 GHz.
+
+Do not request a BAR there: nothing has been dropped.
+
+---
+--- a/mt7603/main.c	2026-12-09 11:03:06.143613197 +0300
++++ b/mt7603/main.c	2026-12-09 11:03:06.157921825 +0300
+@@ -409,7 +409,13 @@
+ 	struct mt7603_sta *msta = (struct mt7603_sta *)sta->drv_priv;
+ 	struct sk_buff_head list;
+ 
+-	mt76_stop_tx_queues(&dev->mphy, sta, true);
++	/*
++	 * Frames still queued for a station that goes to sleep are not
++	 * dropped: the PSE loops them back to the host (psq) and they are
++	 * sent again when it wakes up. A BAR here would move the receiver's
++	 * window past those frames, so it would discard them on arrival.
++	 */
++	mt76_stop_tx_queues(&dev->mphy, sta, false);
+ 	mt7603_wtbl_set_ps(dev, msta, ps);
+ 	if (ps)
+ 		return;
