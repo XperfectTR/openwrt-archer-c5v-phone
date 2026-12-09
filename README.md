@@ -9,7 +9,8 @@ Bu depo, TP-Link Archer C5v'ye OpenWrt'yi kalıcı olarak kurmanız ve router'ı
 **Bu projede neler yaptık?**
 
 - **Anlaşılır ve güvenli bir kurulum.** Bir seri kablo ve bir USB bellekle OpenWrt'yi router'ın kendi hafızasına (NAND) kalıcı olarak kuruyorsunuz. Kurulum betiği yazdığı her şeyi geri okuyup doğruluyor; bootloader'a ve Wi-Fi kalibrasyonuna dokunmuyor. İlk kurulumdan sonra güncellemeler web arayüzünden yapılıyor.
-- **2,4 GHz Wi-Fi düzeltmeleri.** Router yeniden başlatıldığında 2,4 GHz Wi-Fi kayboluyor, ancak fişi çekip takınca geri geliyordu; artık her açılışta geliyor. Ayrıca sürücü, çipin fabrika kalibrasyonunu tanımadığı için yok sayıyordu ve 2,4 GHz çok yavaştı. Bunu da düzelttik; yükleme hızı birkaç Mbit'ten 50 Mbit'in üzerine çıktı.
+- **2,4 GHz Wi-Fi düzeltmeleri.** Router yeniden başlatıldığında 2,4 GHz Wi-Fi kayboluyor, ancak fişi çekip takınca geri geliyordu; artık her açılışta geliyor. Ayrıca sürücü, çipin fabrika kalibrasyonunu tanımadığı için yok sayıyordu ve 2,4 GHz çok yavaştı. Bunu da düzelttik; yükleme hızı birkaç Mbit'ten 50 Mbit'in üzerine çıktı. iPhone gibi sık uykuya geçen telefonlarda indirmenin ara ara durması da artık yok.
+- **Daha hızlı 5 GHz.** 5 GHz'de indirme yaklaşık 110 Mbit'te kalıyordu. Router'ın donanımsal NAT motorunu Wi-Fi trafiği için de çalıştırdık, kablolu sürücünün her paketi gereksiz yere kopyalamasını kaldırdık ve Wi-Fi işini işlemcinin ikinci çekirdeğine verdik. Şimdi 5 GHz'de 350 Mbit civarında indiriyoruz.
 - **Telefon girişi.** Router'ın arkasındaki **PHONE** girişi OpenWrt'de hiç çalışmıyordu. Sürücüsünü yazdık. Artık evdeki sıradan telefonunuzu bu girişe takıp SIP hesabınızla kullanabiliyorsunuz: çevir sesi, zil, konuşma ve ekranda arayanın numarası.
 
 Kısacası Archer C5v, OpenWrt ile evin ana router'ı olarak kullanılmaya hazır.
@@ -20,8 +21,8 @@ Kısacası Archer C5v, OpenWrt ile evin ana router'ı olarak kullanılmaya hazı
 | --- | --- |
 | Kalıcı kurulum | ✅ Bir kez kurulur, router her açılışta OpenWrt ile gelir |
 | Güncelleme | ✅ Web arayüzünden, seri kablo gerekmeden |
-| Kablolu ağ (LAN / WAN) | ✅ |
-| 5 GHz Wi-Fi | ✅ Aynı anda hem yayın yapar hem başka bir ağa bağlanabilir |
+| Kablolu ağ (LAN / WAN) | ✅ Donanımsal NAT ile hat hızında (900 Mbit'lik hatta denendi) |
+| 5 GHz Wi-Fi | ✅ Yaklaşık 350 Mbit indirme; aynı anda hem yayın yapar hem başka bir ağa bağlanabilir |
 | 2,4 GHz Wi-Fi | ✅ Kalibrasyonla tam hızda, yeniden başlatmadan sonra da geliyor (bu projede düzeltildi) |
 | Telefon: çevir sesi, tuşla arama, zil, konuşma | ✅ |
 | Arayanın numarası ve saat telefon ekranında | ✅ Gigaset A270H ile denendi |
@@ -189,7 +190,8 @@ This repository helps you install OpenWrt permanently on the TP-Link Archer C5v 
 **What we did**
 
 - **A clear and safe install.** With a serial cable and a USB stick you install OpenWrt permanently to the router's own flash (NAND). The install script reads back and verifies everything it writes, and leaves the bootloader and the Wi-Fi calibration alone. After the first install, upgrades go through the web interface.
-- **2.4 GHz Wi-Fi fixes.** After a reboot the 2.4 GHz Wi-Fi used to disappear and only came back after unplugging the router; now it comes up on every boot. The driver also didn't recognize the chip's factory calibration and ignored it, which made 2.4 GHz very slow. That's fixed too: upload went from a few Mbit/s to over 50 Mbit/s.
+- **2.4 GHz Wi-Fi fixes.** After a reboot the 2.4 GHz Wi-Fi used to disappear and only came back after unplugging the router; now it comes up on every boot. The driver also didn't recognize the chip's factory calibration and ignored it, which made 2.4 GHz very slow. That's fixed too: upload went from a few Mbit/s to over 50 Mbit/s. Downloads no longer stall now and then on phones that doze off often, like the iPhone.
+- **Faster 5 GHz.** Downloads on 5 GHz used to top out around 110 Mbit/s. We put the router's hardware NAT engine to work for Wi-Fi traffic too, stopped the wired driver from needlessly copying every packet, and gave the Wi-Fi work to the CPU's second core. 5 GHz now downloads at about 350 Mbit/s.
 - **The phone jack.** The **PHONE** jack on the back did nothing under OpenWrt. We wrote a driver for it. You can now plug in your ordinary home phone and use it with a SIP account: dial tone, ringing, talking, and the caller's number on the display.
 
 In short, with OpenWrt the Archer C5v is ready to be your main home router.
@@ -200,8 +202,8 @@ In short, with OpenWrt the Archer C5v is ready to be your main home router.
 | --- | --- |
 | Permanent install | ✅ Install once; the router boots OpenWrt every time |
 | Upgrades | ✅ From the web interface, no serial cable needed |
-| Wired network (LAN / WAN) | ✅ |
-| 5 GHz Wi-Fi | ✅ Can run an access point and join another network at the same time |
+| Wired network (LAN / WAN) | ✅ Line speed with hardware NAT (tested on a 900 Mbit/s line) |
+| 5 GHz Wi-Fi | ✅ About 350 Mbit/s download; can run an access point and join another network at the same time |
 | 2.4 GHz Wi-Fi | ✅ Full speed with calibration, and comes back after a reboot (fixed in this project) |
 | Phone: dial tone, keypad dialing, ringing, talking | ✅ |
 | Caller's number and time on the phone's display | ✅ Tested with a Gigaset A270H |
