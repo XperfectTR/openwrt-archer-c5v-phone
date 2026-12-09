@@ -1,3 +1,13 @@
 # UART
 
-Stok kayıt ve ttyS0 getty satırı 115200 baud hızını doğruluyor. İlk kaydı 115200 8N1, donanım akış kontrolü kapalı alın. Karttaki TX, RX ve GND pin sırası ve lojik voltaj henüz belgelenmedi. Bkz. [ilk UART kaydı](bootloader.md).
+Seri port, kartta soğutucunun sol altındaki 4 delikli **J1050** konnektörüdür. Pin sırası soldan sağa: **VCC, GND, RX, TX**. Ayarlar: 3,3 V, 115200 8N1, akış kontrolü kapalı.
+
+Bağlantı: GND–GND, adaptör TX → router RX, adaptör RX → router TX. **VCC'yi bağlamayın.**
+
+The serial port is the 4-hole header **J1050**, to the lower left of the heatsink. Pin order from left to right: **VCC, GND, RX, TX**. Settings: 3.3 V, 115200 8N1, no flow control.
+
+Wiring: GND–GND, adapter TX → router RX, adapter RX → router TX. **Do not connect VCC.**
+
+![UART pinout (J1050)](images/uart-pinout.webp)
+
+Bkz. / See: [bootloader.md](bootloader.md).

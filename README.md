@@ -31,7 +31,7 @@ TP-Link Archer C5v için OpenWrt. Cihaza kalıcı olarak (NAND) kurulur. **PHONE
 | **Telefon portu:** çevir sesi, tuşla arama, zil, konuşma | ✅ |
 | **Arayan numara ve saat** telefon ekranında | ✅ Gigaset A270H ile denendi |
 | SIP ayar sayfası (LuCI → Hizmetler → Telefon), Türkçe/İngilizce | ✅ |
-| 2,4 GHz Wi-Fi | ⚠️ NAND açılışında şu an algılanmıyor, inceleniyor |
+| 2,4 GHz Wi-Fi | ✅ Yeniden başlatmadan sonra da geliyor (MT7603 sürücü düzeltmesi) |
 | 2. telefon portu | ⏳ Yazılım şimdilik 1. portu kullanıyor |
 
 ### Kurulum
@@ -46,9 +46,11 @@ TP-Link Archer C5v için OpenWrt. Cihaza kalıcı olarak (NAND) kurulur. **PHONE
 
 **1. Seri bağlantı**
 
-Kasayı açın. Adaptörü karttaki seri porta bağlayın: **GND–GND, TX–RX, RX–TX**. **VCC (3,3 V) bağlamayın.**
+Kasayı açın. Seri port, kartta soğutucunun sol altındaki 4 delikli **J1050** konnektörüdür. Pin sırası soldan sağa: **VCC, GND, RX, TX**.
 
-![UART pinleri](openwrt-archer-c5v/docs/images/uart-pinout.jpg)
+Adaptörü şöyle bağlayın: **GND–GND, adaptör TX → router RX, adaptör RX → router TX**. **VCC (3,3 V) bağlamayın.**
+
+![UART pinleri (J1050)](openwrt-archer-c5v/docs/images/uart-pinout.webp)
 
 Bilgisayarda:
 ```sh
@@ -171,7 +173,7 @@ OpenWrt for the TP-Link Archer C5v, installed permanently to NAND. A regular hom
 | **Phone port:** dial tone, DTMF dialing, ringing, two-way audio | ✅ |
 | **Caller ID with time** on the phone's display | ✅ Tested with a Gigaset A270H |
 | SIP settings page (LuCI → Services → Phone), English/Turkish | ✅ |
-| 2.4 GHz Wi-Fi | ⚠️ Not detected when booted from NAND yet, under investigation |
+| 2.4 GHz Wi-Fi | ✅ Also comes back after a reboot (MT7603 driver fix) |
 | Second phone port | ⏳ Software uses port 1 for now |
 
 ### Installation
@@ -186,9 +188,11 @@ OpenWrt for the TP-Link Archer C5v, installed permanently to NAND. A regular hom
 
 **1. Serial connection**
 
-Open the case. Connect the adapter to the serial header: **GND–GND, TX–RX, RX–TX**. **Do not connect VCC (3.3 V).**
+Open the case. The serial port is the 4-hole header **J1050**, to the lower left of the heatsink. Pin order from left to right: **VCC, GND, RX, TX**.
 
-![UART pinout](openwrt-archer-c5v/docs/images/uart-pinout.jpg)
+Connect the adapter: **GND–GND, adapter TX → router RX, adapter RX → router TX**. **Do not connect VCC (3.3 V).**
+
+![UART pinout (J1050)](openwrt-archer-c5v/docs/images/uart-pinout.webp)
 
 On the PC:
 ```sh
