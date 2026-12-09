@@ -1,0 +1,36 @@
+From: Mehmet UGURLU <mehmetugurlu@xperfecttr.org>
+Subject: [PATCH] wifi: mt76: mt7603: stop the chip on shutdown
+
+On a warm reboot the MT7603E is left running: WPDMA stays enabled and
+the MCU keeps running the firmware. On the TP-Link Archer C5v (EcoNet
+EN751221) the chip is then not enumerated again after the reboot (link
+up, configuration reads return zeros) until the board is power cycled.
+Unloading the module before the reboot avoids it.
+
+Do the same on shutdown, like mt7921 and mt7925 do: unregister the
+device, restart the MCU into the ROM loader and stop the DMA.
+
+---
+ mt7603/pci.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+--- a/mt7603/pci.c
++++ b/mt7603/pci.c
+@@ -71,6 +71,11 @@ mt76pci_remove(struct pci_dev *pdev)
+ 	mt7603_unregister_device(dev);
+ }
+
++static void mt76pci_shutdown(struct pci_dev *pdev)
++{
++	mt76pci_remove(pdev);
++}
++
+ MODULE_DEVICE_TABLE(pci, mt76pci_device_table);
+ MODULE_FIRMWARE(MT7603_FIRMWARE_E1);
+ MODULE_FIRMWARE(MT7603_FIRMWARE_E2);
+@@ -80,4 +85,5 @@ struct pci_driver mt7603_pci_driver = {
+ 	.id_table	= mt76pci_device_table,
+ 	.probe		= mt76pci_probe,
+ 	.remove		= mt76pci_remove,
++	.shutdown	= mt76pci_shutdown,
+ };

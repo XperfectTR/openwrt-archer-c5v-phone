@@ -1,0 +1,75 @@
+From: Mehmet UGURLU <mehmetugurlu@xperfecttr.org>
+Subject: [PATCH] mips: econet: en751221: reset PCIe before probing
+
+The SoC restart (CR_AHB_RSTCR) does not reset the PCIe MACs, the host
+bridge or PERST#. The vendor kernel resets them before probing
+(MT7512_pcie_init). Do the same early at boot, so the endpoints always
+start from a clean link after a warm reboot.
+
+Together with the mt7603 .shutdown fix this makes the 2.4 GHz MT7603 on
+the TP-Link Archer C5v come back reliably after a reboot.
+
+---
+--- a/arch/mips/econet/init.c	2026-12-08 22:31:04.659334817 +0300
++++ b/arch/mips/econet/init.c	2026-12-08 22:31:04.669770633 +0300
+@@ -5,7 +5,9 @@
+  * Copyright (C) 2025 Caleb James DeLisle <cjd@cjdns.fr>
+  */
+ 
++#include <linux/delay.h>
+ #include <linux/init.h>
++#include <linux/of.h>
+ #include <linux/of_clk.h>
+ #include <linux/irqchip.h>
+ 
+@@ -35,6 +37,50 @@
+ 	iowrite32(RESET, CR_AHB_RSTCR);
+ }
+ 
++/*
++ * EN751221: reset the PCIe blocks and the endpoints before the PCIe drivers
++ * probe, the way the vendor firmware does it (MT7512_pcie_init).
++ *
++ * The SoC restart (CR_AHB_RSTCR) does not reset the PCIe MACs, the PCIe host
++ * bridge or PERST#. After a warm reboot the MT7603 on port 0 then trains a
++ * link but answers configuration reads with zeros and is never enumerated;
++ * only a power cycle brought it back.
++ */
++#define EN751221_SCU_PCIC	((void __iomem *)CKSEG1ADDR(0x1fb00088))
++#define EN751221_SCU_RSTCTRL1	((void __iomem *)CKSEG1ADDR(0x1fb00834))
++#define EN751221_PCIE_CFG	((void __iomem *)CKSEG1ADDR(0x1fb80000))
++#define EN751221_PCIC_PCIE_EN	BIT(22)
++/* PCIE0 (26), PCIE1 (27) and PCIE host bridge (29) */
++#define EN751221_PCIE_RST	(BIT(26) | BIT(27) | BIT(29))
++#define EN751221_PCIE_PERST	BIT(1)
++
++static int __init en751221_pcie_reset(void)
++{
++	u32 val;
++
++	if (!of_machine_is_compatible("econet,en751221"))
++		return 0;
++
++	val = ioread32(EN751221_SCU_PCIC);
++	iowrite32(val | EN751221_PCIC_PCIE_EN, EN751221_SCU_PCIC);
++	mdelay(1);
++
++	val = ioread32(EN751221_SCU_RSTCTRL1) & ~EN751221_PCIE_RST;
++	iowrite32(val | EN751221_PCIE_RST, EN751221_SCU_RSTCTRL1);
++	msleep(100);
++	iowrite32(val, EN751221_SCU_RSTCTRL1);
++	mdelay(1);
++
++	val = ioread32(EN751221_PCIE_CFG) & ~EN751221_PCIE_PERST;
++	iowrite32(val | EN751221_PCIE_PERST, EN751221_PCIE_CFG);
++	mdelay(1);
++	iowrite32(val, EN751221_PCIE_CFG);
++	msleep(250);
++
++	return 0;
++}
++arch_initcall(en751221_pcie_reset);
++
+ /* 1. Bring up early printk. */
+ void __init prom_init(void)
+ {
