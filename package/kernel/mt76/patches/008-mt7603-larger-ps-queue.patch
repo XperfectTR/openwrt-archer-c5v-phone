@@ -1,0 +1,30 @@
+From: Mehmet UGURLU <mehmetugurlu@xperfecttr.org>
+Subject: [PATCH] wifi: mt76: mt7603: keep more frames looped back for a sleeping station
+
+When a station enters power save, the PSE loops the frames it holds for
+it back to the host. The PS queue kept only 64 of them and silently
+freed the oldest. Phones that toggle power management often (an iPhone
+15 here) then lose data frames all the time and TCP downloads stall.
+
+All frames looped back for one station were queued in the tx and PSD
+rings, so the PS queue never needs to hold more than both rings together.
+Use that as the limit and log when a frame still has to be dropped
+(idea from https://github.com/Sirherobrine23/mt76/commit/5086111a166cc3762098f1a6ed76f4ed4b9db2b6).
+
+---
+--- a/mt7603/dma.c
++++ b/mt7603/dma.c
+@@ -81,9 +81,12 @@ mt7603_rx_loopback_skb(struct mt7603_dev
+ 
+ 	spin_lock_bh(&dev->ps_lock);
+ 	__skb_queue_tail(&msta->psq, skb);
+-	if (skb_queue_len(&msta->psq) >= 64) {
++	if (skb_queue_len(&msta->psq) >=
++	    MT7603_TX_RING_SIZE + MT7603_PSD_RING_SIZE) {
+ 		skb = __skb_dequeue(&msta->psq);
+ 		dev_kfree_skb(skb);
++		dev_info_ratelimited(dev->mt76.dev,
++				     "PS queue full, frame dropped\n");
+ 	}
+ 	spin_unlock_bh(&dev->ps_lock);
+ 
