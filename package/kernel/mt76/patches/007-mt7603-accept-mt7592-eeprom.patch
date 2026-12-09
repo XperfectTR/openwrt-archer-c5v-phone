@@ -1,0 +1,25 @@
+From: Mehmet UGURLU <mehmetugurlu@xperfecttr.org>
+Subject: [PATCH] wifi: mt76: mt7603: accept the MT7592 EEPROM signature
+
+The TP-Link Archer C5v has an MT7592N (2.4 GHz, PCI ID 14c3:7603). Its
+calibration data in flash starts with 0x7592, which mt7603_check_eeprom()
+rejects. The driver then copies the (empty, all 0xff) OTP over it and
+runs without any calibration: very low throughput and the client
+falling back to MCS 0 on the uplink.
+
+Accept 0x7592 like 0x7603.
+
+---
+ mt7603/eeprom.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+--- a/mt7603/eeprom.c
++++ b/mt7603/eeprom.c
+@@ -141,6 +141,7 @@ static int mt7603_check_eeprom(struct mt
+ 	switch (val) {
+ 	case 0x7628:
+ 	case 0x7603:
++	case 0x7592:
+ 	case 0x7600:
+ 		return 0;
+ 	default:
